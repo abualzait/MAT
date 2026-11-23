@@ -772,6 +772,10 @@
             background-color: #F8FAFC !important;
         }
 
+        .leaflet-pane.leaflet-ammanMaskPane-pane svg path {
+            fill-rule: evenodd !important;
+        }
+
         
 
         .map-status-bar {
@@ -1715,7 +1719,7 @@
                     <span>MAT</span>
                     <span style="font-size: 0.8rem; font-weight: 600; color: var(--secondary); background: rgba(0,109,57,0.1); padding: 2px 8px; border-radius: 6px;">دليل المراكز الأمنية</span>
                 </h1>
-                <p>حقيبة الأدوات المساعدة — تحديد المواقع جغرافياً <span class="version-tag">الإصدار 1.46.23</span></p>
+                <p>حقيبة الأدوات المساعدة — تحديد المواقع جغرافياً <span class="version-tag">الإصدار 1.46.24</span></p>
             </div>
         </div>
         <div class="header-actions">
@@ -3961,41 +3965,41 @@
         function initAmmanMaskLayer() {
             if (!stationMap || typeof L === 'undefined' || !ammanLiwasGeoJSON || !ammanLiwasGeoJSON.features) return;
             if (ammanMaskLayer) {
-                stationMap.removeLayer(ammanMaskLayer);
+                try { stationMap.removeLayer(ammanMaskLayer); } catch(e) {}
                 ammanMaskLayer = null;
             }
 
-            const worldRing = [
-                [-180, -85],
-                [180, -85],
-                [180, 85],
-                [-180, 85],
-                [-180, -85]
+            if (!stationMap.getPane('ammanMaskPane')) {
+                const maskPane = stationMap.createPane('ammanMaskPane');
+                maskPane.style.zIndex = 350; // فوق بلاطات الشوارع (200) وتحت خطوط الألوية والنقاط والعلامات (400+)
+                maskPane.style.pointerEvents = 'none';
+            }
+
+            // إطار إقليمي يغطي كامل المحيط خارج العاصمة عمان بدون أي قص أو اختلالات زوايا
+            const outerRing = [
+                [24.0, 26.0],
+                [39.0, 26.0],
+                [39.0, 46.0],
+                [24.0, 46.0],
+                [24.0, 26.0]
             ];
 
-            const maskGeoJSON = {
-                type: 'Feature',
-                properties: { name: 'Amman Governorate Mask' },
-                geometry: {
-                    type: 'Polygon',
-                    coordinates: [
-                        worldRing,
-                        ...ammanLiwasGeoJSON.features.map(f => f.geometry.coordinates[0])
-                    ]
-                }
-            };
+            // تحويل إحداثيات ألوية العاصمة الـ 9 إلى فتحات فارغة داخل القناع
+            const holes = ammanLiwasGeoJSON.features.map(f =>
+                f.geometry.coordinates[0].map(c => [c[1], c[0]])
+            );
 
-            ammanMaskLayer = L.geoJSON(maskGeoJSON, {
-                style: {
-                    fillColor: '#F8FAFC',
-                    fillOpacity: 0.98,
-                    color: '#2563EB',
-                    weight: 2,
-                    opacity: 0.85
-                },
-                interactive: false
+            ammanMaskLayer = L.polygon([outerRing, ...holes], {
+                pane: 'ammanMaskPane',
+                fillColor: '#F8FAFC',
+                fillOpacity: 1.0,
+                stroke: false,
+                weight: 0,
+                opacity: 0,
+                color: 'transparent',
+                interactive: false,
+                noClip: true
             }).addTo(stationMap);
-            ammanMaskLayer.bringToBack();
         }
 
         // إرجاع الحدود الجغرافية للواء محدد لتكبير الخريطة على حجم ذلك اللواء بدقة
@@ -4053,15 +4057,15 @@
                             dashArray: null
                         };
                     } else if (cleanTarget) {
-                        // باقي الألوية: تظليل كل لواء بلون ظل مختلف
+                        // باقي الألوية: تظليل كل لواء بلون ظل ناعم وأنيق مع بقاء الشوارع واضحة تحته
                         const color = liwaColors[name] || '#64748B';
                         return {
                             fill: true,
                             fillColor: color,
-                            fillOpacity: 0.38,
+                            fillOpacity: 0.25,
                             color: color,
                             weight: 1.5,
-                            opacity: 0.85,
+                            opacity: 0.75,
                             dashArray: '4, 4'
                         };
                     } else {
@@ -4322,19 +4326,17 @@
                 updateMapAreaActiveItem(items);
             } else if (e.key === 'Enter') {
                 e.preventDefault();
+                const query = (document.getElementById('mapAreaSearchInput')?.value || '').trim();
                 if (mapAreaCurrentFocus > -1 && items[mapAreaCurrentFocus]) {
-                    // Item was explicitly navigated to with arrow keys
+                    // تم التنقل بالأسهم واختيار عنصر من القائمة
                     items[mapAreaCurrentFocus].click();
-                } else {
-                    // Do NOT auto-pick or auto-fill! Show the floating list with all matching places so user can choose.
-                    const query = (document.getElementById('mapAreaSearchInput')?.value || '').trim();
-                    if (query) {
-                        renderMapAreaSearchResults(query);
-                        if (items.length > 0) {
-                            mapAreaCurrentFocus = 0;
-                            updateMapAreaActiveItem(items);
-                        }
-                    }
+                } else if (items.length > 0) {
+                    // الضغط المباشر على Enter وقائمة النتائج ظاهرة: اختيار النتيجة الأولى الأقرب مباشرة
+                    items[0].click();
+                } else if (query) {
+                    // تنفيذ البحث المباشر عن المكان المدخل
+                    closeMapAreaAutocomplete();
+                    executeDirectMapSearch(query);
                 }
             } else if (e.key === 'Escape') {
                 if (list && list.classList.contains('active')) {

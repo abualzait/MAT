@@ -1709,7 +1709,7 @@
                     <span>MAT</span>
                     <span style="font-size: 0.8rem; font-weight: 600; color: var(--secondary); background: rgba(0,109,57,0.1); padding: 2px 8px; border-radius: 6px;">دليل المراكز الأمنية</span>
                 </h1>
-                <p>حقيبة الأدوات المساعدة — تحديد المواقع جغرافياً <span class="version-tag">الإصدار 1.46.20</span></p>
+                <p>حقيبة الأدوات المساعدة — تحديد المواقع جغرافياً <span class="version-tag">الإصدار 1.46.21</span></p>
             </div>
         </div>
         <div class="header-actions">
@@ -2337,6 +2337,10 @@
             if (typeof ammanAreas !== 'undefined') {
                 for (let i = 0; i < ammanAreas.length; i++) {
                     const a = ammanAreas[i];
+                    if (a.lat && a.lon && typeof isCoordsInAmman === 'function' && !isCoordsInAmman(a.lat, a.lon)) {
+                        a._outsideAmman = true;
+                        continue;
+                    }
                     a._clean = normalizeArabic(a.name || '');
                     a._closestClean = a.closest ? normalizeArabic(a.closest) : '';
                     a._liwaClean = a.liwa ? normalizeArabic(a.liwa) : '';
@@ -2355,6 +2359,10 @@
             if (typeof localLandmarks !== 'undefined') {
                 for (let i = 0; i < localLandmarks.length; i++) {
                     const l = localLandmarks[i];
+                    if (l.lat && l.lon && typeof isCoordsInAmman === 'function' && !isCoordsInAmman(l.lat, l.lon)) {
+                        l._outsideAmman = true;
+                        continue;
+                    }
                     l._clean = normalizeArabic(l.name || '');
                     l._cleanEn = l.nameEn ? normalizeArabic(l.nameEn) : '';
 
@@ -2398,6 +2406,7 @@
             if (typeof localLandmarks !== 'undefined') {
                 for (let i = 0; i < localLandmarks.length; i++) {
                     const l = localLandmarks[i];
+                    if (l._outsideAmman) continue;
                     const combined = (l._clean || '') + ' ' + (l._cleanEn || '');
                     if (matchItem(combined)) {
                         if (l._isAcademic) {
@@ -2426,6 +2435,7 @@
             if (typeof ammanAreas !== 'undefined') {
                 for (let i = 0; i < ammanAreas.length; i++) {
                     const a = ammanAreas[i];
+                    if (a._outsideAmman) continue;
                     const combined = (a._clean || '') + ' ' + (a._closestClean || '') + ' ' + (a._liwaClean || '');
                     if (matchItem(combined)) {
                         areas.push(a);
@@ -2683,34 +2693,45 @@
         }
 
         async function fetchNominatim(query) {
-            const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json&limit=1&accept-language=ar&email=contact@policefinder.local`;
+            const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&viewbox=35.65,32.15,37.30,31.20&bounded=1&format=json&limit=1&accept-language=ar&email=contact@policefinder.local`;
             try {
                 const res = await fetch(url);
                 if (!res.ok) return null;
                 const data = await res.json();
-                return (data && data.length > 0) ? {
-                    lat: parseFloat(data[0].lat),
-                    lon: parseFloat(data[0].lon),
-                    display_name: data[0].display_name
-                } : null;
+                if (data && data.length > 0) {
+                    const lat = parseFloat(data[0].lat);
+                    const lon = parseFloat(data[0].lon);
+                    if (isCoordsInAmman(lat, lon)) {
+                        return {
+                            lat: lat,
+                            lon: lon,
+                            display_name: data[0].display_name
+                        };
+                    }
+                }
+                return null;
             } catch (e) {
                 return null;
             }
         }
 
         async function fetchPhoton(query) {
-            const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&lat=31.95&lon=35.92&limit=1`;
+            const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&bbox=35.65,31.20,37.30,32.15&lat=31.95&lon=35.92&limit=1`;
             try {
                 const res = await fetch(url);
                 if (!res.ok) return null;
                 const data = await res.json();
                 if (data && data.features && data.features.length > 0) {
                     const feat = data.features[0];
-                    return {
-                        lat: feat.geometry.coordinates[1],
-                        lon: feat.geometry.coordinates[0],
-                        display_name: (feat.properties.name || "موقع غير معروف") + (feat.properties.city ? `, ${feat.properties.city}` : "")
-                    };
+                    const lat = feat.geometry.coordinates[1];
+                    const lon = feat.geometry.coordinates[0];
+                    if (isCoordsInAmman(lat, lon)) {
+                        return {
+                            lat: lat,
+                            lon: lon,
+                            display_name: (feat.properties.name || "موقع غير معروف") + (feat.properties.city ? `, ${feat.properties.city}` : "")
+                        };
+                    }
                 }
             } catch (e) {
                 return null;
@@ -3047,7 +3068,7 @@
 
             // Fallback to Photon API only if zero local matches found
             if (navigator.onLine) {
-                const ammanBbox = "35.7,31.7,36.2,32.1";
+                const ammanBbox = "35.68,31.25,37.26,32.09";
                 const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(place)}&lat=31.95&lon=35.92&bbox=${ammanBbox}&limit=15`;
                 try {
                     const res = await fetch(url);
@@ -3058,7 +3079,7 @@
                                 const [lon, lat] = feat.geometry.coordinates;
                                 const name = feat.properties.name;
                                 if (!name) return;
-                                if (lat < 31.7 || lat > 32.2 || lon < 35.6 || lon > 36.3) return;
+                                if (!isCoordsInAmman(lat, lon)) return;
 
                                 const descParts = [];
                                 if (feat.properties.street) descParts.push(feat.properties.street);
@@ -3837,6 +3858,55 @@
             return "";
         }
 
+        // التحقق الدقيق مما إذا كانت الإحداثيات تقع داخل حدود محافظة العاصمة عمان (أي لواء من الألوية التسعة)
+        function isCoordsInAmman(lat, lon) {
+            if (typeof lat !== 'number' || typeof lon !== 'number' || isNaN(lat) || isNaN(lon)) return false;
+            if (lat < 31.24 || lat > 32.12 || lon < 35.65 || lon > 37.30) return false;
+            return !!getLiwaForCoords(lat, lon);
+        }
+
+        // طبقة القناع العكسي لتغطية وإخفاء جميع المناطق خارج محافظة العاصمة عمان
+        var ammanMaskLayer = null;
+
+        function initAmmanMaskLayer() {
+            if (!stationMap || typeof L === 'undefined' || !ammanLiwasGeoJSON || !ammanLiwasGeoJSON.features) return;
+            if (ammanMaskLayer) {
+                stationMap.removeLayer(ammanMaskLayer);
+                ammanMaskLayer = null;
+            }
+
+            const worldRing = [
+                [-180, -85],
+                [180, -85],
+                [180, 85],
+                [-180, 85],
+                [-180, -85]
+            ];
+
+            const maskGeoJSON = {
+                type: 'Feature',
+                properties: { name: 'Amman Governorate Mask' },
+                geometry: {
+                    type: 'Polygon',
+                    coordinates: [
+                        worldRing,
+                        ...ammanLiwasGeoJSON.features.map(f => f.geometry.coordinates[0])
+                    ]
+                }
+            };
+
+            ammanMaskLayer = L.geoJSON(maskGeoJSON, {
+                style: {
+                    fillColor: '#F8FAFC',
+                    fillOpacity: 0.94,
+                    color: '#2563EB',
+                    weight: 2,
+                    opacity: 0.85
+                },
+                interactive: false
+            }).addTo(stationMap);
+        }
+
         // إرجاع الحدود الجغرافية للواء محدد لتكبير الخريطة على حجم ذلك اللواء بدقة
         function getLiwaBounds(targetLiwaName) {
             if (!ammanLiwasGeoJSON || !ammanLiwasGeoJSON.features || !targetLiwaName || typeof L === 'undefined') return null;
@@ -4391,6 +4461,10 @@
         var hasAppliedInitialResultZoom = false;
 
         function selectMapAreaSearchItem(lat, lon, displayName, forceLiwaZoom = null) {
+            if (!isCoordsInAmman(lat, lon)) {
+                showError("⚠️ الموقع المحدد يقع خارج حدود محافظة العاصمة عمان. يرجى اختيار موقع داخل حدود العاصمة فقط.");
+                return;
+            }
             const mapInput = document.getElementById('mapAreaSearchInput');
             if (mapInput) {
                 mapInput.value = displayName;
@@ -4415,9 +4489,13 @@
                 } else {
                     const geocodeData = await flexibleGeocode(query);
                     if (geocodeData) {
+                        if (!isCoordsInAmman(geocodeData.lat, geocodeData.lon)) {
+                            showError("⚠️ الموقع المطلوب يقع خارج حدود محافظة العاصمة عمان. التطبيق مخصص للعاصمة فقط.");
+                            return;
+                        }
                         selectMapAreaSearchItem(geocodeData.lat, geocodeData.lon, query, true);
                     } else {
-                        showError("لم نتمكن من تحديد موقع المنطقة المطلوبة بدقة.");
+                        showError("⚠️ لم نتمكن من العثور على المكان داخل حدود محافظة العاصمة عمان. التطبيق مخصص للعاصمة فقط.");
                     }
                 }
             } catch (err) {
@@ -4627,7 +4705,7 @@
                 console.error("Leaflet is not loaded.");
                 return;
             }
-            const ammanBounds = L.latLngBounds([31.7, 35.6], [32.2, 36.3]);
+            const ammanBounds = L.latLngBounds([31.20, 35.60], [32.15, 37.35]);
             if (!stationMap) {
                 const mapContainer = document.getElementById('map');
                 if (!mapContainer) {
@@ -4636,19 +4714,23 @@
                 }
                 stationMap = L.map(mapContainer, {
                     maxBounds: ammanBounds,
-                    maxBoundsViscosity: 1.0
+                    maxBoundsViscosity: 1.0,
+                    minZoom: 10
                 }).setView([placeLat, placeLon], 13);
                 L.tileLayer.offlineFirst('', {
                     maxZoom: 19,
                     attribution: '© OpenStreetMap'
                 }).addTo(stationMap);
+
+                // قناع الخريطة لإخفاء المناطق الخارجية خارج محافظة العاصمة
+                initAmmanMaskLayer();
                 
                 stationMap.on('click', async function(e) {
                     const lat = e.latlng.lat;
                     const lon = e.latlng.lng;
                     
-                    if (lat < 31.7 || lat > 32.2 || lon < 35.6 || lon > 36.3) {
-                        showError("يرجى تحديد موقع داخل حدود عمان فقط.");
+                    if (!isCoordsInAmman(lat, lon)) {
+                        showError("⚠️ الموقع المحدد يقع خارج حدود محافظة العاصمة عمان. يرجى اختيار موقع داخل حدود العاصمة فقط.");
                         return;
                     }
                     
@@ -4679,6 +4761,9 @@
                     await fetchStationsForCoords(lat, lon, placeName, false);
                 });
             } else {
+                if (!ammanMaskLayer) {
+                    initAmmanMaskLayer();
+                }
                 markers.forEach(m => stationMap.removeLayer(m));
                 markers = [];
                 clearBranchMarkers();
@@ -5048,7 +5133,7 @@
                         if (!navigator.onLine) {
                             showError(`لم نتمكن من تحديد موقع <b>'${place}'</b> لأنك خارج الاتصال بالإنترنت حالياً.`);
                         } else {
-                            showError(`لم نتمكن من تحديد موقع <b>'${place}'</b> بدقة. يرجى تبسيط الاسم.`);
+                            showError(`⚠️ لم نتمكن من العثور على المكان <b>'${place}'</b> داخل حدود محافظة العاصمة عمان. التطبيق مخصص للعاصمة فقط.`);
                         }
                         setLoading(false);
                         return;
@@ -5056,6 +5141,12 @@
 
                     const placeLat = geocodeData.lat;
                     const placeLon = geocodeData.lon;
+
+                    if (!isCoordsInAmman(placeLat, placeLon)) {
+                        showError(`⚠️ الموقع <b>'${place}'</b> يقع خارج حدود محافظة العاصمة عمان. التطبيق مخصص للعاصمة فقط.`);
+                        setLoading(false);
+                        return;
+                    }
                     let placeDisplayName = geocodeData.display_name;
                     const nameParts = placeDisplayName.split(",");
                     if(nameParts.length > 3) placeDisplayName = nameParts.slice(0, 3).join(",");
@@ -5098,6 +5189,12 @@
             navigator.geolocation.getCurrentPosition(async (position) => {
                 const lat = position.coords.latitude;
                 const lon = position.coords.longitude;
+                if (!isCoordsInAmman(lat, lon)) {
+                    setLoading(false);
+                    document.getElementById('placeInput').value = "";
+                    showError("⚠️ موقعك الحالي يقع خارج حدود محافظة العاصمة عمان. التطبيق مخصص لمحافظة العاصمة فقط.");
+                    return;
+                }
                 let displayName = "موقعك الحالي";
                 document.getElementById('placeInput').value = displayName;
                 
@@ -5160,8 +5257,8 @@
         }
 
         async function fetchStationsForCoords(placeLat, placeLon, placeDisplayName, forceLiwaZoom = null) {
-            if (placeLat < 31.7 || placeLat > 32.2 || placeLon < 35.6 || placeLon > 36.3) {
-                showError("عذراً، هذا التطبيق مخصص لمحافظة عمان فقط. يرجى اختيار موقع داخل حدود العاصمة.");
+            if (!isCoordsInAmman(placeLat, placeLon)) {
+                showError("⚠️ الموقع المحدد يقع خارج حدود محافظة العاصمة عمان. يرجى اختيار موقع داخل حدود العاصمة فقط.");
                 setLoading(false);
                 return;
             }

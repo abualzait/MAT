@@ -1079,6 +1079,119 @@
         }
 
 
+        /* ═══ MAP FLOATING QUICK ACTIONS (FOCUS TARGET & ALL BRANCHES) ═══ */
+        .map-quick-actions {
+            position: absolute;
+            top: 86px;
+            left: 14px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            direction: rtl;
+            pointer-events: none;
+        }
+
+        .map-action-btn {
+            pointer-events: auto;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(13, 46, 88, 0.18);
+            border-radius: 8px;
+            padding: 7px 12px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #0D2E58;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .map-action-btn:hover {
+            background: #0D2E58;
+            color: #ffffff;
+            border-color: #0D2E58;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(13, 46, 88, 0.25);
+        }
+
+        .map-action-btn.btn-branches {
+            background: rgba(254, 243, 199, 0.96);
+            border-color: #FCD34D;
+            color: #92400E;
+        }
+
+        .map-action-btn.btn-branches:hover,
+        .map-action-btn.btn-branches.active {
+            background: #D97706;
+            color: #ffffff;
+            border-color: #B45309;
+            box-shadow: 0 6px 16px rgba(217, 119, 6, 0.3);
+        }
+
+        .map-action-btn .action-badge {
+            background: #D97706;
+            color: #ffffff;
+            font-size: 0.70rem;
+            padding: 1px 6px;
+            border-radius: 10px;
+            font-weight: 800;
+            transition: all 0.2s ease;
+        }
+
+        .map-action-btn.btn-branches:hover .action-badge,
+        .map-action-btn.btn-branches.active .action-badge {
+            background: #ffffff;
+            color: #D97706;
+        }
+
+        .btn-card-view-all-branches {
+            width: 100%;
+            margin-bottom: 8px;
+            padding: 8px 12px;
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border: 1px solid #FCD34D;
+            border-radius: 7px;
+            color: #92400E;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-shadow: 0 2px 4px rgba(217, 119, 6, 0.12);
+            transition: all 0.2s ease;
+        }
+
+        .btn-card-view-all-branches:hover {
+            background: #D97706;
+            color: #ffffff;
+            border-color: #B45309;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(217, 119, 6, 0.25);
+        }
+
+        .branch-marker-tooltip {
+            font-family: 'Tajawal', sans-serif !important;
+            font-size: 0.8rem !important;
+            text-align: right !important;
+            background: #ffffff !important;
+            color: #0D2E58 !important;
+            border: 1px solid #D97706 !important;
+            border-radius: 6px !important;
+            padding: 4px 8px !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+        }
+
         /* ═══ FULLSCREEN MAP AREA SEARCH BOX ═══ */
         .map-area-search-box {
             display: none;
@@ -1719,7 +1832,7 @@
                     <span>MAT</span>
                     <span style="font-size: 0.8rem; font-weight: 600; color: var(--secondary); background: rgba(0,109,57,0.1); padding: 2px 8px; border-radius: 6px;">دليل المراكز الأمنية</span>
                 </h1>
-                <p>حقيبة الأدوات المساعدة — تحديد المواقع جغرافياً <span class="version-tag">الإصدار 1.46.24</span></p>
+                <p>حقيبة الأدوات المساعدة — تحديد المواقع جغرافياً <span class="version-tag">الإصدار 1.46.25</span></p>
             </div>
         </div>
         <div class="header-actions">
@@ -1858,6 +1971,19 @@
                     <button id="mapResultCardPill" class="map-card-open-pill" style="display: none;" onclick="toggleMapResultCard(true)">
                         <span>👮</span> <span>عرض بيانات النتيجة</span>
                     </button>
+
+                    <!-- Map Floating Quick Actions (Focus Target & View All Branches) -->
+                    <div id="mapQuickActions" class="map-quick-actions">
+                        <button type="button" id="mapFocusTargetBtn" class="map-action-btn btn-focus-target" onclick="focusTargetPlaceOnMap()" title="التقريب المباشر لموقع المكان المطلوب" style="display: none;">
+                            <span class="action-icon">🎯</span>
+                            <span class="action-text">تقريب للمكان</span>
+                        </button>
+                        <button type="button" id="mapViewAllBranchesBtn" class="map-action-btn btn-branches" onclick="showAllBranchesOnMap()" title="مشاهدة جميع فروع المنشأة على الخريطة" style="display: none;">
+                            <span class="action-icon">🏢</span>
+                            <span class="action-text" id="mapViewAllBranchesText">جميع الفروع</span>
+                            <span class="action-badge" id="mapViewAllBranchesBadge">0</span>
+                        </button>
+                    </div>
 
                     <div id="map"></div>
                 </div>
@@ -3682,6 +3808,7 @@
 
         // ═══ MULTI-BRANCH ESTABLISHMENT ENGINE ═══
         var branchMarkers = [];
+        var currentOriginMarker = null;
 
         function clearBranchMarkers() {
             if (typeof branchMarkers !== 'undefined' && branchMarkers.length > 0 && stationMap) {
@@ -3788,6 +3915,11 @@
                 const bMarker = L.marker([b.lat, b.lon], { icon: bIcon, zIndexOffset: 450 }).addTo(stationMap);
                 
                 const branchLoc = extractBranchLocation(b.name, brandKey);
+                bMarker.bindTooltip(`<b>${b.name}</b><br><span style="color:#D97706; font-size:11px;">(فرع إضافي: ${branchLoc})</span>`, {
+                    direction: 'top',
+                    offset: [0, -36],
+                    className: 'branch-marker-tooltip'
+                });
                 const safeName = b.name.replace(/'/g, "\\'");
                 bMarker.bindPopup(`
                     <div style="font-family:'Tajawal',sans-serif; text-align:right; min-width:210px; padding:6px 4px;">
@@ -3803,6 +3935,93 @@
                 `);
                 branchMarkers.push(bMarker);
             });
+        }
+
+        // تقريب الخريطة مباشرة لموقع المكان المطلوب وتكبيره
+        function focusTargetPlaceOnMap() {
+            if (!stationMap) return;
+            const lat = (currentSearch && typeof currentSearch.placeLat === 'number') ? currentSearch.placeLat : null;
+            const lon = (currentSearch && typeof currentSearch.placeLon === 'number') ? currentSearch.placeLon : null;
+            
+            if (typeof lat === 'number' && typeof lon === 'number') {
+                stationMap.flyTo([lat, lon], 17, {
+                    animate: true,
+                    duration: 1.0
+                });
+                if (currentOriginMarker) {
+                    setTimeout(() => {
+                        try { currentOriginMarker.openPopup(); } catch(e) {}
+                    }, 500);
+                }
+            } else {
+                const input = document.getElementById('mapAreaSearchInput') || document.getElementById('placeInput');
+                if (input) input.focus();
+            }
+        }
+
+        // مشاهدة جميع فروع المنشأة على الخريطة وضبط حدود الرؤية لتشملها معاً
+        function showAllBranchesOnMap() {
+            if (!stationMap) return;
+            const effectivePlaceName = (currentSearch && currentSearch.placeDisplayName) ? currentSearch.placeDisplayName : '';
+            const placeLat = currentSearch ? currentSearch.placeLat : null;
+            const placeLon = currentSearch ? currentSearch.placeLon : null;
+            const brandKey = extractBrandKey(effectivePlaceName);
+            
+            if (!brandKey || typeof localLandmarks === 'undefined') return;
+
+            const allBranches = localLandmarks.filter(lm => extractBrandKey(lm.name) === brandKey);
+            if (!allBranches || allBranches.length <= 1) return;
+
+            renderEstablishmentBranchMarkers(effectivePlaceName, placeLat, placeLon);
+
+            const points = allBranches.map(b => [b.lat, b.lon]);
+            if (typeof placeLat === 'number' && typeof placeLon === 'number') {
+                points.push([placeLat, placeLon]);
+            }
+
+            const bounds = L.latLngBounds(points);
+            stationMap.fitBounds(bounds.pad(0.20), {
+                animate: true,
+                duration: 1.2
+            });
+
+            branchMarkers.forEach(bm => {
+                try {
+                    bm.openTooltip();
+                } catch(e) {}
+            });
+
+            const btn = document.getElementById('mapViewAllBranchesBtn');
+            if (btn) {
+                btn.classList.add('active');
+                setTimeout(() => btn.classList.remove('active'), 2500);
+            }
+        }
+
+        // تحديث ظهور وتفاصيل أزرار التحكم السريع على الخريطة (التقريب للمكان / عرض جميع الفروع)
+        function updateMapActionButtons(placeDisplayName, placeLat, placeLon) {
+            const focusBtn = document.getElementById('mapFocusTargetBtn');
+            const branchesBtn = document.getElementById('mapViewAllBranchesBtn');
+            const branchesBadge = document.getElementById('mapViewAllBranchesBadge');
+
+            const hasValidCoords = typeof placeLat === 'number' && typeof placeLon === 'number' && !isNaN(placeLat) && !isNaN(placeLon) && !(placeLat === 31.95 && placeLon === 35.92 && !placeDisplayName);
+            
+            if (focusBtn) {
+                focusBtn.style.display = hasValidCoords ? 'flex' : 'none';
+            }
+
+            if (branchesBtn) {
+                const effectiveName = placeDisplayName || (currentSearch ? currentSearch.placeDisplayName : '');
+                const siblingBranches = (effectiveName && hasValidCoords) ? findSiblingBranches(effectiveName, placeLat, placeLon) : [];
+                if (siblingBranches && siblingBranches.length > 0) {
+                    branchesBtn.style.display = 'flex';
+                    if (branchesBadge) {
+                        branchesBadge.textContent = `${siblingBranches.length + 1} فروع`;
+                    }
+                } else {
+                    branchesBtn.style.display = 'none';
+                }
+            }
         }
 
         function showAllEstablishmentBranchesOnMap(brandKey, brandDisplayName) {
@@ -4141,6 +4360,10 @@
                             </div>
                             <span class="branch-header-hint">اختر فرعاً</span>
                         </div>
+                        <button type="button" class="btn-card-view-all-branches" onclick="showAllBranchesOnMap()" title="مشاهدة وتكبير الخريطة لتشمل جميع فروع هذه المنشأة">
+                            <span>🌐</span>
+                            <span>مشاهدة جميع الفروع (${siblingBranches.length + 1} فروع) على الخريطة</span>
+                        </button>
                         <div class="branch-list-vertical">
                             ${siblingBranches.map(b => {
                                 const loc = extractBranchLocation(b.name, brandKey);
@@ -4265,6 +4488,7 @@
             }
             toggleMapAreaClearBtn(false);
             closeMapAreaAutocomplete();
+            updateMapActionButtons('', null, null);
         }
 
         function closeMapAreaAutocomplete() {
@@ -4868,6 +5092,7 @@
                 }
                 markers.forEach(m => stationMap.removeLayer(m));
                 markers = [];
+                currentOriginMarker = null;
                 clearBranchMarkers();
                 currentRouteLine = null;
             }
@@ -4934,6 +5159,7 @@
                 originMarker = L.marker([placeLat, placeLon], {icon: originIcon, zIndexOffset: 1000}).addTo(stationMap)
                     .bindPopup(targetPopupContent);
                 markers.push(originMarker);
+                currentOriginMarker = originMarker;
 
                 // Draw a pulsing target circle
                 const pulseCircle = L.circle([placeLat, placeLon], {
@@ -4970,6 +5196,7 @@
             if (!isInitialLoad && stations && stations.length > 0) {
                 updateMapResultCard(stations[0], placeLat, placeLon, placeDisplayName);
             }
+            updateMapActionButtons(placeDisplayName, placeLat, placeLon);
 
             // إظهار علامات فروع المنشأة الأخرى إن وجدت
             if (!isInitialLoad && placeDisplayName) {

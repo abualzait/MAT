@@ -488,7 +488,7 @@
         const canSwitch = typeof global.switchTab === 'function' && $('tab-stations');
 
         if (canSwitch && iframe) {
-            const targetSrc = `../Police_Station_Finder.html?v=1.46.25${query ? `&q=${encodeURIComponent(query)}` : ''}`;
+            const targetSrc = `../Police_Station_Finder.html?v=1.46.26${query ? `&q=${encodeURIComponent(query)}` : ''}`;
             const applyQueryIntoFinder = () => {
                 if (!query) return;
                 try {
@@ -498,6 +498,10 @@
                     if (inp) {
                         inp.value = query;
                         inp.dispatchEvent(new Event('input', { bubbles: true }));
+                    }
+                    const win = iframe.contentWindow;
+                    if (win && typeof win.findNearestStation === 'function') {
+                        win.findNearestStation();
                     }
                 } catch (_) {
                     // Cross-origin or iframe still loading

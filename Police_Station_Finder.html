@@ -1819,6 +1819,562 @@
             background: #1E3A8A;
             transform: translateY(-1px);
         }
+
+        /* ═══ NEARBY FACILITIES, STREETS & LANDMARKS PANEL ═══ */
+        .map-nearby-panel {
+            position: absolute;
+            bottom: 20px;
+            left: 16px;
+            z-index: 1000;
+            width: 375px;
+            max-height: calc(100% - 178px);
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(13, 46, 88, 0.2);
+            border-radius: 14px;
+            box-shadow: 0 12px 32px rgba(13, 46, 88, 0.22), 0 2px 8px rgba(0, 0, 0, 0.08);
+            font-family: 'Tajawal', sans-serif;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            direction: rtl;
+            text-align: right;
+            animation: slideUpCard 0.25s ease forwards;
+        }
+        #mapArea.wide-map .map-nearby-panel.is-open {
+            display: flex !important;
+        }
+        .map-nearby-pill {
+            position: absolute;
+            bottom: 24px;
+            left: 16px;
+            z-index: 1000;
+            background: #0D2E58;
+            color: #ffffff;
+            border: 1px solid #38BDF8;
+            border-radius: 20px;
+            padding: 7px 14px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            display: none;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+        #mapArea.wide-map .map-nearby-pill.is-visible {
+            display: flex !important;
+        }
+        .map-nearby-pill:hover {
+            background: #1E3A8A;
+            transform: translateY(-1px);
+        }
+        .nearby-panel-header {
+            background: linear-gradient(135deg, #064E3B 0%, #0D2E58 100%);
+            color: #ffffff;
+            padding: 9px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .nearby-header-title-wrap {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            flex: 1;
+        }
+        .nearby-header-title {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: #ECFDF5;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .nearby-header-sub {
+            font-size: 0.69rem;
+            color: #A7F3D0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 1px;
+        }
+        .nearby-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        html.is-embedded .nearby-icon-btn,
+        .nearby-icon-btn {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+            min-width: 26px;
+            height: 26px;
+            padding: 0 7px !important;
+            border-radius: 7px;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.72rem !important;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            transition: all 0.18s ease;
+        }
+        html.is-embedded .nearby-icon-btn:hover,
+        .nearby-icon-btn:hover {
+            background: rgba(255, 255, 255, 0.28);
+        }
+        html.is-embedded .nearby-icon-btn.is-active,
+        .nearby-icon-btn.is-active {
+            background: #10B981;
+            border-color: #34D399;
+            color: #052E16;
+        }
+        .nearby-controls-bar {
+            padding: 7px 9px 6px;
+            background: #F8FAFC;
+            border-bottom: 1px solid #E2E8F0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .nearby-tabs-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            flex-wrap: nowrap;
+        }
+        html.is-embedded .nearby-tab-btn,
+        .nearby-tab-btn {
+            flex: 1 1 0;
+            min-width: 0;
+            background: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            color: #334155;
+            border-radius: 9999px;
+            padding: 4px 5px !important;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.7rem !important;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            white-space: nowrap;
+            transition: all 0.15s ease;
+        }
+        html.is-embedded .nearby-tab-btn:hover,
+        .nearby-tab-btn:hover {
+            border-color: #0D2E58;
+            color: #0D2E58;
+            background: #EFF6FF;
+        }
+        html.is-embedded .nearby-tab-btn.active,
+        .nearby-tab-btn.active {
+            background: #0D2E58;
+            color: #FFFFFF;
+            border-color: #0D2E58;
+        }
+        .nearby-tab-count {
+            background: rgba(15, 23, 42, 0.08);
+            color: inherit;
+            padding: 0 4px;
+            border-radius: 9999px;
+            font-size: 0.65rem;
+            font-weight: 800;
+        }
+        html.is-embedded .nearby-tab-btn.active .nearby-tab-count,
+        .nearby-tab-btn.active .nearby-tab-count {
+            background: rgba(255, 255, 255, 0.22);
+            color: #FFFFFF;
+        }
+        .nearby-toolbar-row {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .nearby-radius-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        .nearby-radius-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #475569;
+            white-space: nowrap;
+        }
+        .nearby-filter-input {
+            width: 100%;
+            min-width: 0;
+            padding: 5px 9px !important;
+            border: 1px solid #CBD5E1 !important;
+            border-radius: 7px !important;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.78rem !important;
+            font-weight: 600;
+            background: #FFFFFF;
+            color: #0F172A;
+        }
+        .nearby-filter-input:focus {
+            border-color: #0D2E58 !important;
+            box-shadow: 0 0 0 2px rgba(13, 46, 88, 0.12) !important;
+        }
+        .nearby-radius-group {
+            display: inline-flex;
+            align-items: center;
+            background: #E2E8F0;
+            border-radius: 7px;
+            padding: 2px;
+            gap: 2px;
+            flex: 1;
+        }
+        html.is-embedded .nearby-radius-btn,
+        .nearby-radius-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #475569;
+            padding: 3px 6px !important;
+            border-radius: 5px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.7rem !important;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.15s ease;
+        }
+        html.is-embedded .nearby-radius-btn.active,
+        .nearby-radius-btn.active {
+            background: #FFFFFF;
+            color: #0D2E58;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        .nearby-list-scroll {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            scrollbar-width: thin;
+        }
+        .nearby-list-scroll::-webkit-scrollbar { width: 5px; }
+        .nearby-list-scroll::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 4px;
+        }
+        .nearby-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 7px 9px;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-right: 3px solid transparent;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .nearby-item:hover {
+            background: #F8FAFC;
+            border-color: #94A3B8;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+        }
+        .nearby-item.active {
+            background: #EFF6FF;
+            border-color: #3B82F6;
+            border-right: 4px solid #0D2E58;
+        }
+        .nearby-item-main {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            flex: 1;
+        }
+        .nearby-item-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .nearby-item-info {
+            min-width: 0;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .nearby-item-name {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #0F172A;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .nearby-item-meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 5px;
+            font-size: 0.7rem;
+        }
+        .nearby-item-type-badge {
+            padding: 1px 6px;
+            border-radius: 5px;
+            font-weight: 700;
+        }
+        .nearby-item-dist {
+            color: #059669;
+            font-weight: 800;
+        }
+        .nearby-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        html.is-embedded .nearby-focus-btn,
+        .nearby-focus-btn {
+            background: #F1F5F9;
+            border: 1px solid #CBD5E1;
+            color: #0D2E58;
+            border-radius: 6px;
+            padding: 4px 8px !important;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.71rem !important;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .nearby-focus-btn:hover {
+            background: #0D2E58;
+            color: #FFFFFF;
+            border-color: #0D2E58;
+        }
+        .nearby-empty-state {
+            padding: 18px 12px;
+            text-align: center;
+            color: #64748B;
+            font-size: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        html.is-embedded .nearby-expand-btn,
+        .nearby-expand-btn {
+            background: #0D2E58;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 7px;
+            padding: 5px 12px !important;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.74rem !important;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Inline Nearby Section inside Result Card (for narrow / mobile maps) */
+        .narrow-card-switcher {
+            display: none;
+            gap: 5px;
+            margin-bottom: 8px;
+            background: #E2E8F0;
+            padding: 3px;
+            border-radius: 8px;
+        }
+        #mapArea:not(.wide-map) .narrow-card-switcher {
+            display: flex;
+        }
+        html.is-embedded .narrow-card-tab-btn,
+        .narrow-card-tab-btn {
+            flex: 1 1 0;
+            min-width: 0;
+            border: none;
+            background: transparent;
+            color: #334155;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.74rem !important;
+            font-weight: 700;
+            padding: 5px 6px !important;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        html.is-embedded .narrow-card-tab-btn.active,
+        .narrow-card-tab-btn.active {
+            background: #FFFFFF;
+            color: #0D2E58;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+        }
+        #mapArea:not(.wide-map) .map-result-card.narrow-mode-nearby .narrow-station-full {
+            display: none !important;
+        }
+        #mapArea:not(.wide-map) .map-result-card.narrow-mode-station .card-nearby-host {
+            display: none !important;
+        }
+        .narrow-compact-station-bar {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-right: 4px solid #0D2E58;
+            border-radius: 8px;
+            padding: 6px 8px;
+            margin-bottom: 8px;
+        }
+        #mapArea:not(.wide-map) .map-result-card.narrow-mode-nearby .narrow-compact-station-bar {
+            display: flex;
+        }
+        .narrow-compact-st-info {
+            min-width: 0;
+            flex: 1;
+        }
+        .narrow-compact-st-name {
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: #0D2E58;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .narrow-compact-st-sub {
+            font-size: 0.7rem;
+            color: #475569;
+            font-weight: 600;
+        }
+        .card-nearby-host {
+            margin-top: 6px;
+            border-top: 1px dashed rgba(13, 46, 88, 0.2);
+            padding-top: 6px;
+        }
+        #mapArea:not(.wide-map) .map-result-card.narrow-mode-nearby .card-nearby-host {
+            margin-top: 0;
+            border-top: none;
+            padding-top: 0;
+        }
+        #mapArea.wide-map .card-nearby-host {
+            display: none !important;
+        }
+        .card-nearby-widget {
+            background: #F8FAFC;
+            border: 1px solid #CBD5E1;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .card-nearby-widget .nearby-list-scroll {
+            max-height: 220px;
+        }
+        #mapArea:not(.wide-map) .map-card-content {
+            max-height: calc(64vh - 44px);
+            padding: 10px 11px;
+        }
+        @media (max-width: 640px) {
+            #mapArea:not(.wide-map) .map-result-card {
+                bottom: 10px;
+                right: 10px;
+                left: 10px;
+                width: auto;
+                max-width: none;
+            }
+        }
+
+        /* Panel 1 Nearby Section (3-Column / Iframe View) */
+        .panel-places-split {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
+        }
+        #matchingPlacesList.panel-list {
+            flex: 0 1 auto;
+            max-height: 36%;
+            min-height: 76px;
+            border-bottom: 1px solid var(--border);
+        }
+        .panel-nearby-wrapper {
+            display: none;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0;
+            background: #FFFFFF;
+        }
+        .panel-nearby-wrapper.is-active {
+            display: flex;
+        }
+        .panel-nearby-wrapper .nearby-panel-header {
+            padding: 6px 10px;
+            border-radius: 0;
+        }
+        .panel-nearby-wrapper .nearby-list-scroll {
+            padding: 6px;
+        }
+
+        /* Mini Map Markers for Nearby POIs */
+        .nearby-poi-marker {
+            background: transparent;
+            border: none;
+        }
+        .nearby-poi-pin {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+            transition: transform 0.15s ease;
+        }
+        .nearby-poi-pin.is-active {
+            transform: scale(1.28);
+            border-color: #FACC15;
+            box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.45), 0 4px 10px rgba(15, 23, 42, 0.45);
+        }
+        .nearby-poi-tooltip {
+            font-family: 'Tajawal', sans-serif !important;
+            font-size: 0.76rem !important;
+            text-align: right !important;
+            background: #FFFFFF !important;
+            color: #0D2E58 !important;
+            border: 1px solid #0D2E58 !important;
+            border-radius: 6px !important;
+            padding: 3px 8px !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16) !important;
+        }
     </style>
 </head>
 <body>
@@ -1832,7 +2388,7 @@
                     <span>MAT</span>
                     <span style="font-size: 0.8rem; font-weight: 600; color: var(--secondary); background: rgba(0,109,57,0.1); padding: 2px 8px; border-radius: 6px;">دليل المراكز الأمنية</span>
                 </h1>
-                <p>حقيبة الأدوات المساعدة — تحديد المواقع جغرافياً <span class="version-tag">الإصدار 1.46.25</span></p>
+                <p>حقيبة الأدوات المساعدة — تحديد المواقع جغرافياً <span class="version-tag">الإصدار 1.46.26</span></p>
             </div>
         </div>
         <div class="header-actions">
@@ -1875,8 +2431,8 @@
             <button type="button" class="view-switch-btn" id="btnViewStation" onclick="switchResponsiveView('station')" title="عرض تفاصيل المركز الأمني">
                 👮 تفاصيل المركز
             </button>
-            <button type="button" class="view-switch-btn" id="btnViewPlaces" onclick="switchResponsiveView('places')" title="عرض الأماكن المطابقة">
-                📍 الأماكن المطابقة
+            <button type="button" class="view-switch-btn" id="btnViewPlaces" onclick="switchResponsiveView('places')" title="عرض الأماكن المطابقة والمعالم القريبة">
+                📍 المواقع والقريبة
             </button>
             <button type="button" class="view-switch-btn" id="btnViewAll" onclick="switchResponsiveView('all')" title="عرض جميع الأقسام">
                 📑 عرض متتابع
@@ -1884,15 +2440,18 @@
         </div>
 
         <div id="contentArea" class="content-area three-parts-view view-map">
-            <!-- PANEL 1: MATCHING PLACES & LANDMARKS -->
+            <!-- PANEL 1: MATCHING PLACES & NEARBY LANDMARKS -->
             <div id="panelPlaces" class="panel-column panel-places">
                 <div class="panel-header">
-                    <h4>📍 1. المواقع والأعيان المطابقة</h4>
+                    <h4>📍 1. المواقع والمعالم القريبة</h4>
                 </div>
-                <div id="matchingPlacesList" class="panel-list list-group">
-                    <div style="padding: 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.85rem;">
-                        أدخل اسم المكان في شريط البحث أعلى الصفحة لتحديد المواقع المطابقة.
+                <div class="panel-places-split">
+                    <div id="matchingPlacesList" class="panel-list list-group">
+                        <div style="padding: 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.85rem;">
+                            أدخل اسم المكان في شريط البحث أعلى الصفحة لتحديد المواقع المطابقة.
+                        </div>
                     </div>
+                    <div id="panelNearbyWrapper" class="panel-nearby-wrapper"></div>
                 </div>
             </div>
 
@@ -1970,6 +2529,12 @@
                     <div id="mapResultCardBox" class="map-result-card" style="display: none;"></div>
                     <button id="mapResultCardPill" class="map-card-open-pill" style="display: none;" onclick="toggleMapResultCard(true)">
                         <span>👮</span> <span>عرض بيانات النتيجة</span>
+                    </button>
+
+                    <!-- Nearby Facilities, Streets & Landmarks Floating Drawer -->
+                    <div id="mapNearbyPanel" class="map-nearby-panel"></div>
+                    <button type="button" id="mapNearbyPill" class="map-nearby-pill" onclick="toggleMapNearbyPanel(true)">
+                        <span>🧭</span> <span id="mapNearbyPillText">المعالم القريبة</span>
                     </button>
 
                     <!-- Map Floating Quick Actions (Focus Target & View All Branches) -->
@@ -2479,8 +3044,54 @@
         var indexedOtherLandmarks = [];
         var indexedCuratedStations = [];
         var indexedAmmanAreas = [];
+        var indexedNearbyCorpus = [];
         var searchResultsCache = new Map();
         var brandBranchMap = new Map();
+
+        const NEARBY_TYPE_META = {
+            government:   { category: 'facility', label: 'منشأة حكومية',       icon: '🏛️', bg: '#FEE2E2', color: '#991B1B' },
+            hospital:     { category: 'facility', label: 'مستشفى / مركز طبي',  icon: '🏥', bg: '#FEE2E2', color: '#DC2626' },
+            clinic:       { category: 'facility', label: 'عيادة / مركز صحي',   icon: '🩺', bg: '#FEE2E2', color: '#B91C1C' },
+            pharmacy:     { category: 'facility', label: 'صيدلية',             icon: '💊', bg: '#FCE7F3', color: '#9D174D' },
+            university:   { category: 'facility', label: 'جامعة / كلية',       icon: '🎓', bg: '#E0E7FF', color: '#3730A3' },
+            education:    { category: 'facility', label: 'مدرسة / معهد',       icon: '🏫', bg: '#DBEAFE', color: '#1E40AF' },
+            kindergarten: { category: 'facility', label: 'روضة أطفال',         icon: '🧒', bg: '#E0F2FE', color: '#0369A1' },
+            nursery:      { category: 'facility', label: 'حضانة',              icon: '🍼', bg: '#E0F2FE', color: '#0369A1' },
+            mall:         { category: 'facility', label: 'مركز تجاري / مول',   icon: '🛍️', bg: '#F3E8FF', color: '#6B21A8' },
+            supermarket:  { category: 'facility', label: 'سوبرماركت',          icon: '🛒', bg: '#FEF3C7', color: '#B45309' },
+            market:       { category: 'facility', label: 'سوق تجاري',          icon: '🏪', bg: '#FEF3C7', color: '#92400E' },
+            bank:         { category: 'facility', label: 'بنك / مصرف',         icon: '🏦', bg: '#E0F2FE', color: '#075985' },
+            hotel:        { category: 'facility', label: 'فندق / إقامة',       icon: '🏨', bg: '#FAF5FF', color: '#6B46C1' },
+            restaurant:   { category: 'facility', label: 'مطعم',               icon: '🍴', bg: '#FFEDD5', color: '#C2410C' },
+            cafe:         { category: 'facility', label: 'مقهى / كافيه',       icon: '☕', bg: '#FEF3C7', color: '#78350F' },
+            bakery:       { category: 'facility', label: 'مخبز / حلويات',      icon: '🥖', bg: '#FFEDD5', color: '#9A3412' },
+            roastery:     { category: 'facility', label: 'محمصة / قهوة',       icon: '☕', bg: '#FEF3C7', color: '#78350F' },
+            bus_station:  { category: 'facility', label: 'مجمع / محطة نقل',    icon: '🚌', bg: '#FEE2E2', color: '#B91C1C' },
+            mosque:       { category: 'facility', label: 'مسجد / جامع',        icon: '🕌', bg: '#DCFCE7', color: '#166534' },
+            facility:     { category: 'facility', label: 'منشأة / مرفق',       icon: '🏢', bg: '#E0F2FE', color: '#075985' },
+            street:       { category: 'street',   label: 'شارع / طريق',        icon: '🛣️', bg: '#FEF3C7', color: '#92400E' },
+            bridge:       { category: 'street',   label: 'جسر / تقاطع',        icon: '🌉', bg: '#FEF9C3', color: '#854D0E' },
+            intersection: { category: 'street',   label: 'تقاطع مروري',        icon: '🚦', bg: '#FEF9C3', color: '#854D0E' },
+            circle:       { category: 'landmark', label: 'دوار / ميدان',       icon: '🔄', bg: '#E0F2FE', color: '#0369A1' },
+            attraction:   { category: 'landmark', label: 'معلم سياحي / أثري',  icon: '🏛️', bg: '#F3E8FF', color: '#7E22CE' },
+            park:         { category: 'landmark', label: 'حديقة / منتزه',      icon: '🌳', bg: '#D1FAE5', color: '#065F46' },
+            landmark:     { category: 'landmark', label: 'معلم بارز',          icon: '📍', bg: '#EDE9FE', color: '#5B21B6' },
+            neighborhood: { category: 'landmark', label: 'حي / منطقة',         icon: '🏘️', bg: '#DCFCE7', color: '#15803D' }
+        };
+
+        function getNearbyTypeMeta(type, name) {
+            if (type && NEARBY_TYPE_META[type]) {
+                return NEARBY_TYPE_META[type];
+            }
+            const str = String(name || '');
+            if (str.includes('دوار') || str.includes('ميدان')) return NEARBY_TYPE_META.circle;
+            if (str.includes('شارع') || str.includes('طريق')) return NEARBY_TYPE_META.street;
+            if (str.includes('مسجد') || str.includes('جامع')) return NEARBY_TYPE_META.mosque;
+            if (str.includes('مستشفى') || str.includes('مركز صحي')) return NEARBY_TYPE_META.hospital;
+            if (str.includes('جامعة') || str.includes('كلية')) return NEARBY_TYPE_META.university;
+            if (str.includes('مدرسة')) return NEARBY_TYPE_META.education;
+            return NEARBY_TYPE_META.landmark;
+        }
 
         // فهرسة بحث عالية الأداء مع تسريع الفرز والبحث الفوري (أقل من 3 مللي ثانية)
         function ensureSearchIndex() {
@@ -2488,6 +3099,7 @@
             ensureLiwaBBoxes();
 
             const nonAcadTypes = new Set(['hospital', 'restaurant', 'street', 'mall', 'supermarket', 'market', 'hotel', 'park', 'bus_station', 'mosque', 'bank', 'bakery', 'roastery']);
+            indexedNearbyCorpus = [];
 
             if (typeof localLandmarks !== 'undefined') {
                 for (let i = 0; i < localLandmarks.length; i++) {
@@ -2499,6 +3111,30 @@
                     l._clean = normalizeArabic(l.name || '');
                     l._cleanEn = l.nameEn ? normalizeArabic(l.nameEn) : '';
                     l._s = (l._clean + ' ' + l._cleanEn).trim();
+                    l._lat = Number(l.lat);
+                    l._lon = Number(l.lon);
+
+                    const meta = getNearbyTypeMeta(l.type, l.name);
+                    l._meta = meta;
+                    l._category = meta.category;
+                    l._key = `lm_${i}_${l._lat.toFixed(4)}_${l._lon.toFixed(4)}`;
+
+                    if (!isNaN(l._lat) && !isNaN(l._lon)) {
+                        indexedNearbyCorpus.push({
+                            name: l.name || '',
+                            nameEn: l.nameEn || '',
+                            type: l.type || 'landmark',
+                            lat: l._lat,
+                            lon: l._lon,
+                            _clean: l._clean,
+                            _cleanEn: l._cleanEn,
+                            _s: l._s,
+                            _meta: meta,
+                            _category: meta.category,
+                            _key: l._key,
+                            source: 'local'
+                        });
+                    }
 
                     const isAcad = !nonAcadTypes.has(l.type) && (
                         l.type === 'university' || l.type === 'education' ||
@@ -2548,6 +3184,28 @@
                     a._liwaClean = a.liwa ? normalizeArabic(a.liwa) : '';
                     a._s = (a._clean + ' ' + a._closestClean + ' ' + a._liwaClean).trim();
                     indexedAmmanAreas.push(a);
+
+                    const aLat = Number(a.lat);
+                    const aLon = Number(a.lon);
+                    if (!isNaN(aLat) && !isNaN(aLon)) {
+                        const isCircle = (a.name || '').includes('دوار') || (a.name || '').includes('ميدان');
+                        const areaMeta = isCircle ? NEARBY_TYPE_META.circle : NEARBY_TYPE_META.neighborhood;
+                        indexedNearbyCorpus.push({
+                            name: a.name || '',
+                            nameEn: a.liwa || '',
+                            type: isCircle ? 'circle' : 'neighborhood',
+                            lat: aLat,
+                            lon: aLon,
+                            subInfo: [a.liwa, a.directorate].filter(Boolean).join(' • '),
+                            _clean: a._clean,
+                            _cleanEn: '',
+                            _s: a._s,
+                            _meta: areaMeta,
+                            _category: areaMeta.category,
+                            _key: `ar_${i}_${aLat.toFixed(4)}_${aLon.toFixed(4)}`,
+                            source: 'area'
+                        });
+                    }
                 }
             }
 
@@ -2645,6 +3303,28 @@
             return result;
         }
 
+        function selectTopSearchCandidate(lat, lon, displayName, desc, icon, type) {
+            const placeInput = document.getElementById('placeInput');
+            if (placeInput) placeInput.value = displayName;
+            const mapInput = document.getElementById('mapAreaSearchInput');
+            if (mapInput) {
+                mapInput.value = displayName;
+                toggleMapAreaClearBtn(true);
+            }
+            const resultsContainer = document.getElementById('autocompleteResults');
+            if (resultsContainer) resultsContainer.classList.remove('active');
+            renderPlacesPanel([{
+                name: displayName,
+                desc: desc || 'موقع محدد',
+                icon: icon || '📍',
+                type: type || 'landmark',
+                lat: lat,
+                lon: lon
+            }]);
+            hasAppliedInitialResultZoom = false;
+            fetchStationsForCoords(lat, lon, displayName, true);
+        }
+
         function renderAutocomplete(stationMatches, areaMatches, apiMatches = [], landmarkMatches = [], academicMatches = []) {
             const resultsContainer = document.getElementById('autocompleteResults');
             resultsContainer.innerHTML = '';
@@ -2680,10 +3360,7 @@
                         <div class="autocomplete-desc" style="color: #4F46E5;">منشأة تعليمية وأكاديمية معتمدة ${ac.nameEn ? `• ${ac.nameEn}` : ''}</div>
                     `;
                     li.onclick = () => {
-                        document.getElementById('placeInput').value = ac.name;
-                        resultsContainer.classList.remove('active');
-                        hasAppliedInitialResultZoom = false;
-                        fetchStationsForCoords(ac.lat, ac.lon, ac.name, true);
+                        selectTopSearchCandidate(ac.lat, ac.lon, ac.name, `${badge}${ac.nameEn ? ' | ' + ac.nameEn : ''}`, '🎓', 'academic');
                     };
                     resultsContainer.appendChild(li);
                 });
@@ -2708,10 +3385,7 @@
                         <div class="autocomplete-desc">${st.directorate || ''} | ${st.mutasarrifiya || ''}</div>
                     `;
                     li.onclick = () => {
-                        document.getElementById('placeInput').value = st.name;
-                        resultsContainer.classList.remove('active');
-                        hasAppliedInitialResultZoom = false;
-                        fetchStationsForCoords(st.lat, st.lon, st.name, true);
+                        selectTopSearchCandidate(st.lat, st.lon, st.name, `${st.directorate || ''} | ${st.mutasarrifiya || ''}`, '👮', 'station');
                     };
                     resultsContainer.appendChild(li);
                 });
@@ -2742,10 +3416,7 @@
                         <div class="autocomplete-desc">${area.liwa} | ${area.directorate}</div>
                     `;
                     li.onclick = () => {
-                        document.getElementById('placeInput').value = area.name;
-                        resultsContainer.classList.remove('active');
-                        hasAppliedInitialResultZoom = false;
-                        fetchStationsForCoords(area.lat, area.lon, area.name, true);
+                        selectTopSearchCandidate(area.lat, area.lon, area.name, `${area.liwa || ''} | ${area.directorate || ''}`, isCircle ? '🔄' : '🏘️', isCircle ? 'circle' : 'area');
                     };
                     resultsContainer.appendChild(li);
                 });
@@ -2829,10 +3500,7 @@
                         ${isMultiBranchItem ? `<div class="autocomplete-desc">فرع من فروع ${bk} في محافظة العاصمة</div>` : ''}
                     `;
                     li.onclick = () => {
-                        document.getElementById('placeInput').value = lm.name;
-                        resultsContainer.classList.remove('active');
-                        hasAppliedInitialResultZoom = false;
-                        fetchStationsForCoords(lm.lat, lm.lon, lm.name, true);
+                        selectTopSearchCandidate(lm.lat, lm.lon, lm.name, badge.text, badge.icon, lm.type || 'landmark');
                     };
                     resultsContainer.appendChild(li);
                 });
@@ -2974,7 +3642,7 @@
 
         function showError(msg) {
             const errorEl = document.getElementById('errorMsg');
-            errorEl.innerHTML = msg;
+            errorEl.textContent = String(msg || '').replace(/<[^>]*>/g, '');
             errorEl.classList.add('active');
             document.getElementById('contentArea').classList.remove('active');
         }
@@ -4328,6 +4996,19 @@
 
         // ═══ FULLSCREEN & MAP RESULT CARD BOX FUNCTIONS ═══
         var lastCardBoxData = null;
+        var narrowCardTab = 'nearby';
+
+        function setNarrowCardTab(mode) {
+            narrowCardTab = (mode === 'station') ? 'station' : 'nearby';
+            const card = document.getElementById('mapResultCardBox');
+            if (!card) return;
+            card.classList.toggle('narrow-mode-nearby', narrowCardTab === 'nearby');
+            card.classList.toggle('narrow-mode-station', narrowCardTab === 'station');
+            const btnNearby = card.querySelector('[data-narrow-tab="nearby"]');
+            const btnStation = card.querySelector('[data-narrow-tab="station"]');
+            if (btnNearby) btnNearby.classList.toggle('active', narrowCardTab === 'nearby');
+            if (btnStation) btnStation.classList.toggle('active', narrowCardTab === 'station');
+        }
 
         function updateMapResultCard(station, placeLat, placeLon, placeDisplayName) {
             const card = document.getElementById('mapResultCardBox');
@@ -4402,47 +5083,70 @@
                     <button class="map-card-close-btn" onclick="toggleMapResultCard(false)" title="تصغير / إغلاق البطاقة">✕</button>
                 </div>
                 <div class="map-card-content">
-                    <!-- 1. المركز الأمني -->
-                    <div class="map-card-field primary-field">
-                        <div class="field-icon">👮</div>
-                        <div class="field-info">
-                            <span class="field-label">المركز الأمني</span>
-                            <strong class="field-value highlight">${stationName}</strong>
+                    <div class="narrow-compact-station-bar">
+                        <div class="narrow-compact-st-info">
+                            <div class="narrow-compact-st-name">👮 ${stationName}</div>
+                            <div class="narrow-compact-st-sub">🏛️ ${adminUnit}${distVal ? ` • 📍 ${distVal} كم` : ''}</div>
                         </div>
-                    </div>
-
-                    <!-- 2. الوحدة الإدارية & 3. مديرية الشرطة -->
-                    <div class="map-card-grid">
-                        <div class="map-card-field">
-                            <div class="field-icon">🏛️</div>
-                            <div class="field-info">
-                                <span class="field-label">الوحدة الإدارية</span>
-                                <strong class="field-value">${adminUnit}</strong>
-                            </div>
-                        </div>
-                        <div class="map-card-field">
-                            <div class="field-icon">🛡️</div>
-                            <div class="field-info">
-                                <span class="field-label">مديرية الشرطة</span>
-                                <strong class="field-value">${directorate}</strong>
-                            </div>
-                        </div>
-                    </div>
-
-                    ${branchesHtml}
-
-                    <div class="map-card-footer">
-                        ${distVal ? `<span class="dist-badge">📍 على بعد ${distVal} كم</span>` : '<span></span>'}
                         <div class="card-action-links">
-                            <a href="${dirUrl}" target="_blank" class="card-btn-action btn-nav">🗺️ اتجاهات</a>
-                            ${phoneClean ? `<a href="tel:${phoneClean}" class="card-btn-action btn-call">📞 ${station.phone || 'اتصال'}</a>` : ''}
+                            <a href="${dirUrl}" target="_blank" class="card-btn-action btn-nav">🗺️</a>
+                            ${phoneClean ? `<a href="tel:${phoneClean}" class="card-btn-action btn-call">📞</a>` : ''}
                         </div>
                     </div>
+                    <div class="narrow-card-switcher">
+                        <button type="button" class="narrow-card-tab-btn active" data-narrow-tab="nearby" onclick="setNarrowCardTab('nearby')">
+                            🧭 القريبة (${currentNearbyState ? currentNearbyState.all.length : 0})
+                        </button>
+                        <button type="button" class="narrow-card-tab-btn" data-narrow-tab="station" onclick="setNarrowCardTab('station')">
+                            👮 المركز والفروع
+                        </button>
+                    </div>
+                    <div class="narrow-station-full">
+                        <!-- 1. المركز الأمني -->
+                        <div class="map-card-field primary-field">
+                            <div class="field-icon">👮</div>
+                            <div class="field-info">
+                                <span class="field-label">المركز الأمني</span>
+                                <strong class="field-value highlight">${stationName}</strong>
+                            </div>
+                        </div>
+
+                        <!-- 2. الوحدة الإدارية & 3. مديرية الشرطة -->
+                        <div class="map-card-grid">
+                            <div class="map-card-field">
+                                <div class="field-icon">🏛️</div>
+                                <div class="field-info">
+                                    <span class="field-label">الوحدة الإدارية</span>
+                                    <strong class="field-value">${adminUnit}</strong>
+                                </div>
+                            </div>
+                            <div class="map-card-field">
+                                <div class="field-icon">🛡️</div>
+                                <div class="field-info">
+                                    <span class="field-label">مديرية الشرطة</span>
+                                    <strong class="field-value">${directorate}</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        ${branchesHtml}
+
+                        <div class="map-card-footer">
+                            ${distVal ? `<span class="dist-badge">📍 على بعد ${distVal} كم</span>` : '<span></span>'}
+                            <div class="card-action-links">
+                                <a href="${dirUrl}" target="_blank" class="card-btn-action btn-nav">🗺️ اتجاهات</a>
+                                ${phoneClean ? `<a href="tel:${phoneClean}" class="card-btn-action btn-call">📞 ${station.phone || 'اتصال'}</a>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                    <div id="cardNearbyHost" class="card-nearby-host"></div>
                 </div>
             `;
 
             card.style.display = 'block';
+            setNarrowCardTab(narrowCardTab);
             if (pill) pill.style.display = 'none';
+            syncCardNearbyHost();
 
             // Also attach enriched popup to station marker
             if (station.marker) {
@@ -4468,6 +5172,939 @@
             } else {
                 if (card) card.style.display = 'none';
                 if (pill && lastCardBoxData) pill.style.display = 'flex';
+            }
+        }
+
+        // ═══ NEARBY FACILITIES, STREETS & LANDMARKS DISCOVERY ENGINE ═══
+        var nearbyMarkersLayer = null;
+        var nearbyMarkerByKey = new Map();
+        var nearbyOsmCache = new Map();
+        var activeNearbyRequestToken = 0;
+        var currentNearbyState = {
+            lat: null,
+            lon: null,
+            placeDisplayName: '',
+            radiusKm: 1.0,
+            requestedRadiusKm: 1.0,
+            wasAutoExpanded: false,
+            all: [],
+            facilities: [],
+            streets: [],
+            landmarks: [],
+            activeCategory: 'all',
+            filterText: '',
+            showMapMarkers: true,
+            isPanelOpen: true,
+            selectedKey: null,
+            osmLoading: false,
+            osmLoaded: false,
+            displayLimit: 120
+        };
+
+        function formatNearbyDistance(distKm) {
+            if (typeof distKm !== 'number' || isNaN(distKm)) return '';
+            if (distKm < 0.015) return 'في الموقع';
+            if (distKm < 1.0) return `${Math.round(distKm * 1000)} م`;
+            return `${distKm.toFixed(2)} كم`;
+        }
+
+        function formatRadiusLabel(radiusKm) {
+            if (radiusKm < 1.0) return `${Math.round(radiusKm * 1000)} م`;
+            return `${radiusKm} كم`;
+        }
+
+        function getNearbyCategoryColor(category) {
+            if (category === 'facility') return '#0F766E';
+            if (category === 'street') return '#B45309';
+            return '#6D28D9';
+        }
+
+        function collectLocalNearbyInRadius(lat, lon, rKm, normTarget, extraItems) {
+            const latDelta = rKm / 111.0;
+            const lonDelta = rKm / 94.0;
+            const dedupMap = new Map();
+
+            const considerItem = (item) => {
+                if (!item || typeof item.lat !== 'number' || typeof item.lon !== 'number') return;
+                if (Math.abs(item.lat - lat) > latDelta || Math.abs(item.lon - lon) > lonDelta) return;
+                const d = calculateDistance(lat, lon, item.lat, item.lon);
+                if (d > rKm) return;
+                if (d < 0.025 && normTarget && item._clean === normTarget) return;
+
+                const dedupKey = item._clean || item._key;
+                const existing = dedupMap.get(dedupKey);
+                if (!existing) {
+                    dedupMap.set(dedupKey, { ...item, dist: d });
+                } else {
+                    const preferLocal = item.source === 'local' && existing.source !== 'local' && Math.abs(d - existing.dist) < 0.06;
+                    if (d < existing.dist - 0.02 || preferLocal) {
+                        dedupMap.set(dedupKey, { ...item, dist: d });
+                    }
+                }
+            };
+
+            for (let i = 0; i < indexedNearbyCorpus.length; i++) {
+                considerItem(indexedNearbyCorpus[i]);
+            }
+            if (extraItems && extraItems.length > 0) {
+                for (let i = 0; i < extraItems.length; i++) {
+                    considerItem(extraItems[i]);
+                }
+            }
+
+            const arr = Array.from(dedupMap.values());
+            arr.sort((a, b) => a.dist - b.dist);
+            return arr;
+        }
+
+        function findNearbyFeatures(lat, lon, radiusKm = 1.0, options = {}) {
+            ensureSearchIndex();
+            const normTarget = normalizeArabic(options.targetName || '');
+            const extraItems = options.extraItems || null;
+            let effectiveRadius = radiusKm;
+            let wasAutoExpanded = false;
+            let all = collectLocalNearbyInRadius(lat, lon, effectiveRadius, normTarget, extraItems);
+
+            if (options.autoExpand !== false && all.length < 6) {
+                const steps = [2.0, 3.5, 5.0];
+                for (let s of steps) {
+                    if (s <= effectiveRadius) continue;
+                    effectiveRadius = s;
+                    wasAutoExpanded = true;
+                    all = collectLocalNearbyInRadius(lat, lon, effectiveRadius, normTarget, extraItems);
+                    if (all.length >= 6) break;
+                }
+            }
+
+            const facilities = [];
+            const streets = [];
+            const landmarks = [];
+            for (let i = 0; i < all.length; i++) {
+                const it = all[i];
+                if (it._category === 'facility') facilities.push(it);
+                else if (it._category === 'street') streets.push(it);
+                else landmarks.push(it);
+            }
+
+            return {
+                radiusKm: effectiveRadius,
+                requestedRadiusKm: radiusKm,
+                wasAutoExpanded,
+                all,
+                facilities,
+                streets,
+                landmarks
+            };
+        }
+
+        function classifyOsmElement(el) {
+            if (!el || !el.tags) return null;
+            const tags = el.tags;
+            const name = (tags['name:ar'] || tags.name || '').trim();
+            if (!name) return null;
+
+            const lat = typeof el.lat === 'number' ? el.lat : (el.center ? el.center.lat : NaN);
+            const lon = typeof el.lon === 'number' ? el.lon : (el.center ? el.center.lon : NaN);
+            if (isNaN(lat) || isNaN(lon) || !isCoordsInAmman(lat, lon)) return null;
+
+            let type = 'landmark';
+            if (tags.highway) {
+                type = tags.junction === 'roundabout' ? 'circle' : 'street';
+            } else if (tags.amenity) {
+                const am = tags.amenity;
+                if (am === 'hospital' || am === 'clinic' || am === 'doctors') type = 'hospital';
+                else if (am === 'pharmacy') type = 'pharmacy';
+                else if (am === 'university' || am === 'college') type = 'university';
+                else if (am === 'school') type = 'education';
+                else if (am === 'kindergarten') type = 'kindergarten';
+                else if (am === 'place_of_worship') type = 'mosque';
+                else if (am === 'bank' || am === 'atm') type = 'bank';
+                else if (am === 'restaurant' || am === 'fast_food') type = 'restaurant';
+                else if (am === 'cafe') type = 'cafe';
+                else if (am === 'bus_station') type = 'bus_station';
+                else if (am === 'townhall' || am === 'courthouse' || am === 'post_office' || am === 'public_building') type = 'government';
+                else if (am === 'police') return null; // Police stations already listed in primary card
+                else type = 'facility';
+            } else if (tags.shop) {
+                const sh = tags.shop;
+                if (sh === 'supermarket' || sh === 'convenience') type = 'supermarket';
+                else if (sh === 'mall' || sh === 'department_store') type = 'mall';
+                else if (sh === 'bakery' || sh === 'pastry') type = 'bakery';
+                else type = 'market';
+            } else if (tags.tourism || tags.historic) {
+                type = (tags.tourism === 'hotel' || tags.tourism === 'hostel' || tags.tourism === 'motel') ? 'hotel' : 'attraction';
+            } else if (tags.leisure === 'park' || tags.leisure === 'garden') {
+                type = 'park';
+            } else if (tags.place) {
+                type = 'neighborhood';
+            } else if (tags.office || tags.building) {
+                type = 'facility';
+            }
+
+            const meta = getNearbyTypeMeta(type, name);
+            const clean = normalizeArabic(name);
+            const nameEn = tags['name:en'] || '';
+            return {
+                name,
+                nameEn,
+                type,
+                lat,
+                lon,
+                _clean: clean,
+                _cleanEn: nameEn ? normalizeArabic(nameEn) : '',
+                _s: (clean + ' ' + (nameEn ? normalizeArabic(nameEn) : '')).trim(),
+                _meta: meta,
+                _category: meta.category,
+                _key: `osm_${el.type || 'n'}_${el.id}_${lat.toFixed(4)}`,
+                source: 'osm'
+            };
+        }
+
+        async function enrichNearbyFromOverpass(lat, lon, radiusKm, requestToken) {
+            if (!navigator.onLine || typeof fetch !== 'function') return;
+            const radiusMeters = Math.min(Math.max(Math.round(radiusKm * 1000), 500), 2500);
+            const cacheKey = `${lat.toFixed(3)}_${lon.toFixed(3)}_${radiusMeters}`;
+
+            const applyOsmItems = (osmItems) => {
+                if (requestToken !== activeNearbyRequestToken) return;
+                currentNearbyState.osmLoading = false;
+                currentNearbyState.osmLoaded = true;
+                if (osmItems && osmItems.length > 0) {
+                    const merged = findNearbyFeatures(
+                        currentNearbyState.lat,
+                        currentNearbyState.lon,
+                        currentNearbyState.radiusKm,
+                        {
+                            autoExpand: false,
+                            targetName: currentNearbyState.placeDisplayName,
+                            extraItems: osmItems
+                        }
+                    );
+                    currentNearbyState.all = merged.all;
+                    currentNearbyState.facilities = merged.facilities;
+                    currentNearbyState.streets = merged.streets;
+                    currentNearbyState.landmarks = merged.landmarks;
+                }
+                renderAllNearbyHosts();
+                renderNearbyMapMarkers();
+            };
+
+            if (nearbyOsmCache.has(cacheKey)) {
+                applyOsmItems(nearbyOsmCache.get(cacheKey));
+                return;
+            }
+
+            currentNearbyState.osmLoading = true;
+            renderAllNearbyHosts();
+
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 4500);
+                const query = `[out:json][timeout:6];(node(around:${radiusMeters},${lat},${lon})["name"];way(around:${radiusMeters},${lat},${lon})["name"];);out center 90;`;
+                const res = await fetch('https://overpass-api.de/api/interpreter', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+                    body: 'data=' + encodeURIComponent(query),
+                    signal: controller.signal
+                });
+                clearTimeout(timeoutId);
+                if (!res.ok) throw new Error('Overpass HTTP ' + res.status);
+                const json = await res.json();
+                const parsed = [];
+                if (json && Array.isArray(json.elements)) {
+                    for (let el of json.elements) {
+                        const item = classifyOsmElement(el);
+                        if (item) parsed.push(item);
+                    }
+                }
+                if (nearbyOsmCache.size > 60) nearbyOsmCache.clear();
+                nearbyOsmCache.set(cacheKey, parsed);
+                applyOsmItems(parsed);
+            } catch (err) {
+                if (requestToken === activeNearbyRequestToken) {
+                    currentNearbyState.osmLoading = false;
+                    renderAllNearbyHosts();
+                }
+            }
+        }
+
+        function refreshNearbyForPoint(lat, lon, displayName, options = {}) {
+            if (typeof lat !== 'number' || typeof lon !== 'number' || isNaN(lat) || isNaN(lon)) return;
+            activeNearbyRequestToken++;
+            const reqToken = activeNearbyRequestToken;
+            const reqRadius = typeof options.radiusKm === 'number'
+                ? options.radiusKm
+                : (options.keepRadius ? currentNearbyState.requestedRadiusKm : 1.0);
+            const autoExpand = options.autoExpand !== false;
+
+            const nearbyData = findNearbyFeatures(lat, lon, reqRadius, {
+                autoExpand,
+                targetName: displayName
+            });
+
+            const sameCoords = currentNearbyState.lat !== null &&
+                Math.abs(currentNearbyState.lat - lat) < 0.0001 &&
+                Math.abs(currentNearbyState.lon - lon) < 0.0001;
+
+            currentNearbyState.lat = lat;
+            currentNearbyState.lon = lon;
+            currentNearbyState.placeDisplayName = displayName || '';
+            currentNearbyState.radiusKm = nearbyData.radiusKm;
+            currentNearbyState.requestedRadiusKm = reqRadius;
+            currentNearbyState.wasAutoExpanded = nearbyData.wasAutoExpanded;
+            currentNearbyState.all = nearbyData.all;
+            currentNearbyState.facilities = nearbyData.facilities;
+            currentNearbyState.streets = nearbyData.streets;
+            currentNearbyState.landmarks = nearbyData.landmarks;
+            currentNearbyState.osmLoading = false;
+            currentNearbyState.osmLoaded = false;
+
+            if (!sameCoords) {
+                currentNearbyState.filterText = '';
+                currentNearbyState.selectedKey = null;
+                currentNearbyState.displayLimit = 120;
+                currentNearbyState.isPanelOpen = true;
+            }
+
+            renderAllNearbyHosts();
+
+            if (navigator.onLine && (nearbyData.all.length < 8 || options.forceOverpass)) {
+                enrichNearbyFromOverpass(lat, lon, nearbyData.radiusKm, reqToken);
+            }
+        }
+
+        function getFilteredNearbyItems() {
+            let sourceList = currentNearbyState.all;
+            if (currentNearbyState.activeCategory === 'facility') sourceList = currentNearbyState.facilities;
+            else if (currentNearbyState.activeCategory === 'street') sourceList = currentNearbyState.streets;
+            else if (currentNearbyState.activeCategory === 'landmark') sourceList = currentNearbyState.landmarks;
+
+            const q = normalizeArabic(currentNearbyState.filterText || '');
+            if (!q) return sourceList;
+            const words = q.split(/\s+/).filter(Boolean);
+            return sourceList.filter(item => {
+                const hay = (item._s || '') + ' ' + normalizeArabic(item._meta ? item._meta.label : '');
+                return words.every(w => hay.includes(w));
+            });
+        }
+
+        function setNearbyCategory(category) {
+            currentNearbyState.activeCategory = category;
+            currentNearbyState.displayLimit = 120;
+            renderAllNearbyHosts();
+            renderNearbyMapMarkers();
+        }
+
+        function setNearbyRadius(radiusKm) {
+            if (currentNearbyState.lat === null || currentNearbyState.lon === null) return;
+            refreshNearbyForPoint(currentNearbyState.lat, currentNearbyState.lon, currentNearbyState.placeDisplayName, {
+                radiusKm,
+                autoExpand: false
+            });
+            updatePulseCircleRadius();
+            renderNearbyMapMarkers();
+        }
+
+        function toggleNearbyMapMarkers() {
+            currentNearbyState.showMapMarkers = !currentNearbyState.showMapMarkers;
+            renderAllNearbyHosts();
+            renderNearbyMapMarkers();
+        }
+
+        function toggleMapNearbyPanel(show) {
+            currentNearbyState.isPanelOpen = (typeof show === 'boolean') ? show : !currentNearbyState.isPanelOpen;
+            syncNearbyFloatingVisibility();
+        }
+
+        function syncNearbyFloatingVisibility() {
+            const panel = document.getElementById('mapNearbyPanel');
+            const pill = document.getElementById('mapNearbyPill');
+            const pillText = document.getElementById('mapNearbyPillText');
+            const hasData = currentNearbyState.lat !== null && currentNearbyState.lon !== null;
+
+            if (pillText) {
+                pillText.textContent = `المعالم القريبة (${currentNearbyState.all.length})`;
+            }
+            if (panel) {
+                if (hasData && currentNearbyState.isPanelOpen) {
+                    panel.classList.add('is-open');
+                } else {
+                    panel.classList.remove('is-open');
+                }
+            }
+            if (pill) {
+                if (hasData && !currentNearbyState.isPanelOpen) {
+                    pill.classList.add('is-visible');
+                } else {
+                    pill.classList.remove('is-visible');
+                }
+            }
+        }
+
+        function updatePulseCircleRadius() {
+            if (!stationMap || !markers || markers.length === 0) return;
+            for (let m of markers) {
+                if (m && typeof m.setRadius === 'function' && currentNearbyState.radiusKm) {
+                    m.setRadius(Math.round(currentNearbyState.radiusKm * 1000));
+                }
+            }
+        }
+
+        function clearNearbyMarkers() {
+            if (nearbyMarkersLayer && stationMap) {
+                try { nearbyMarkersLayer.clearLayers(); } catch(e) {}
+            }
+            nearbyMarkerByKey.clear();
+        }
+
+        function createNearbyMarkerIcon(item, isActive) {
+            const meta = item._meta || NEARBY_TYPE_META.landmark;
+            const pin = document.createElement('div');
+            pin.className = 'nearby-poi-pin' + (isActive ? ' is-active' : '');
+            pin.style.backgroundColor = getNearbyCategoryColor(item._category);
+            pin.textContent = meta.icon || '📍';
+
+            return L.divIcon({
+                html: pin,
+                className: 'nearby-poi-marker',
+                iconSize: [26, 26],
+                iconAnchor: [13, 13],
+                popupAnchor: [0, -14]
+            });
+        }
+
+        function createNearbyPopupElement(item) {
+            const meta = item._meta || NEARBY_TYPE_META.landmark;
+            const wrap = document.createElement('div');
+            wrap.style.cssText = "font-family:'Tajawal',sans-serif; text-align:right; min-width:215px; max-width:270px; padding:4px; direction:rtl;";
+
+            const badge = document.createElement('div');
+            badge.style.cssText = `display:inline-flex; align-items:center; gap:4px; font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:9999px; margin-bottom:6px; background:${meta.bg}; color:${meta.color};`;
+            badge.textContent = `${meta.icon} ${meta.label}`;
+            wrap.appendChild(badge);
+
+            const title = document.createElement('div');
+            title.style.cssText = 'font-size:0.95rem; font-weight:800; color:#0D2E58; margin-bottom:4px; line-height:1.35;';
+            title.textContent = item.name;
+            wrap.appendChild(title);
+
+            if (item.nameEn) {
+                const en = document.createElement('div');
+                en.style.cssText = 'font-size:0.74rem; color:#64748B; margin-bottom:5px;';
+                en.textContent = item.nameEn;
+                wrap.appendChild(en);
+            }
+
+            const distLine = document.createElement('div');
+            distLine.style.cssText = 'font-size:0.78rem; font-weight:700; color:#059669; margin-bottom:8px;';
+            distLine.textContent = `📍 المسافة من الموقع: ${formatNearbyDistance(item.dist)}`;
+            wrap.appendChild(distLine);
+
+            const actions = document.createElement('div');
+            actions.style.cssText = 'display:flex; gap:6px;';
+
+            const pivotBtn = document.createElement('button');
+            pivotBtn.type = 'button';
+            pivotBtn.style.cssText = "flex:1; background:#0D2E58; color:#FFFFFF; border:none; border-radius:6px; padding:6px 8px; font-family:'Tajawal',sans-serif; font-size:0.76rem; font-weight:700; cursor:pointer;";
+            pivotBtn.textContent = '🎯 تحديد كوجهة';
+            pivotBtn.onclick = () => {
+                selectMapAreaSearchItem(item.lat, item.lon, item.name, false);
+            };
+            actions.appendChild(pivotBtn);
+
+            const navLink = document.createElement('a');
+            const originPart = (currentNearbyState.lat !== null && currentNearbyState.lon !== null)
+                ? `origin=${currentNearbyState.lat},${currentNearbyState.lon}&`
+                : '';
+            navLink.href = `https://www.google.com/maps/dir/?api=1&${originPart}destination=${item.lat},${item.lon}`;
+            navLink.target = '_blank';
+            navLink.rel = 'noopener noreferrer';
+            navLink.style.cssText = "background:#006D39; color:#FFFFFF; border-radius:6px; padding:6px 10px; font-family:'Tajawal',sans-serif; font-size:0.76rem; font-weight:700; text-decoration:none; display:inline-flex; align-items:center;";
+            navLink.textContent = '🗺️ اتجاهات';
+            actions.appendChild(navLink);
+
+            wrap.appendChild(actions);
+            return wrap;
+        }
+
+        function createNearbyTooltipElement(item) {
+            const box = document.createElement('div');
+            const b = document.createElement('b');
+            b.textContent = item.name;
+            box.appendChild(b);
+            box.appendChild(document.createTextNode(` (${formatNearbyDistance(item.dist)})`));
+            return box;
+        }
+
+        function addNearbyItemMarker(item, isActive) {
+            if (!nearbyMarkersLayer) return null;
+            const m = L.marker([item.lat, item.lon], {
+                icon: createNearbyMarkerIcon(item, isActive),
+                zIndexOffset: isActive ? 750 : 320
+            });
+            m.bindTooltip(createNearbyTooltipElement(item), {
+                direction: 'top',
+                offset: [0, -14],
+                className: 'nearby-poi-tooltip'
+            });
+            m.bindPopup(createNearbyPopupElement(item));
+            m.on('click', () => {
+                currentNearbyState.selectedKey = item._key;
+                renderAllNearbyHosts();
+            });
+            m.addTo(nearbyMarkersLayer);
+            nearbyMarkerByKey.set(item._key, m);
+            return m;
+        }
+
+        function selectBalancedMapSubset(items) {
+            if (items.length <= 35 || currentNearbyState.activeCategory !== 'all' || (currentNearbyState.filterText || '').trim()) {
+                return items.slice(0, 35);
+            }
+            const picked = [];
+            const seen = new Set();
+            const takeFrom = (cat, limit) => {
+                let count = 0;
+                for (let it of items) {
+                    if (it._category === cat && !seen.has(it._key)) {
+                        picked.push(it);
+                        seen.add(it._key);
+                        count++;
+                        if (count >= limit) break;
+                    }
+                }
+            };
+            takeFrom('facility', 18);
+            takeFrom('landmark', 10);
+            takeFrom('street', 7);
+            for (let it of items) {
+                if (picked.length >= 35) break;
+                if (!seen.has(it._key)) {
+                    picked.push(it);
+                    seen.add(it._key);
+                }
+            }
+            return picked;
+        }
+
+        function renderNearbyMapMarkers() {
+            if (!stationMap || typeof L === 'undefined') return;
+            if (!nearbyMarkersLayer) {
+                nearbyMarkersLayer = L.layerGroup().addTo(stationMap);
+            }
+            clearNearbyMarkers();
+
+            if (!currentNearbyState.showMapMarkers || currentNearbyState.lat === null) return;
+
+            const filtered = getFilteredNearbyItems();
+            const toPlot = selectBalancedMapSubset(filtered);
+            let selectedItem = null;
+
+            for (let it of toPlot) {
+                const isActive = it._key === currentNearbyState.selectedKey;
+                if (isActive) selectedItem = it;
+                addNearbyItemMarker(it, isActive);
+            }
+
+            if (currentNearbyState.selectedKey && !selectedItem) {
+                const match = filtered.find(it => it._key === currentNearbyState.selectedKey) ||
+                    currentNearbyState.all.find(it => it._key === currentNearbyState.selectedKey);
+                if (match) {
+                    addNearbyItemMarker(match, true);
+                }
+            }
+        }
+
+        function focusNearbyItem(item) {
+            if (!item) return;
+            currentNearbyState.selectedKey = item._key;
+            renderAllNearbyHosts();
+            renderNearbyMapMarkers();
+
+            if (stationMap) {
+                if (!nearbyMarkersLayer) {
+                    nearbyMarkersLayer = L.layerGroup().addTo(stationMap);
+                }
+                let marker = nearbyMarkerByKey.get(item._key);
+                if (!marker) {
+                    marker = addNearbyItemMarker(item, true);
+                }
+                const targetZoom = Math.max(stationMap.getZoom(), 16);
+                stationMap.flyTo([item.lat, item.lon], targetZoom, {
+                    animate: true,
+                    duration: 0.75
+                });
+                if (marker) {
+                    setTimeout(() => {
+                        try { marker.openPopup(); } catch(e) {}
+                    }, 350);
+                }
+            }
+        }
+
+        function ensureNearbyHostStructure(hostEl, variant) {
+            if (hostEl._ui) return hostEl._ui;
+
+            hostEl.replaceChildren();
+
+            const wrapper = document.createElement('div');
+            if (variant === 'card') wrapper.className = 'card-nearby-widget';
+
+            // Header
+            const header = document.createElement('div');
+            header.className = 'nearby-panel-header';
+
+            const titleWrap = document.createElement('div');
+            titleWrap.className = 'nearby-header-title-wrap';
+
+            const titleRow = document.createElement('div');
+            titleRow.className = 'nearby-header-title';
+            const titleIcon = document.createElement('span');
+            titleIcon.textContent = '🧭';
+            const titleText = document.createElement('span');
+            titleText.textContent = 'المعالم القريبة';
+            titleRow.appendChild(titleIcon);
+            titleRow.appendChild(titleText);
+
+            const subText = document.createElement('div');
+            subText.className = 'nearby-header-sub';
+
+            titleWrap.appendChild(titleRow);
+            titleWrap.appendChild(subText);
+            header.appendChild(titleWrap);
+
+            const headerActions = document.createElement('div');
+            headerActions.className = 'nearby-header-actions';
+
+            const pinsBtn = document.createElement('button');
+            pinsBtn.type = 'button';
+            pinsBtn.className = 'nearby-icon-btn';
+            pinsBtn.title = 'إظهار أو إخفاء علامات المعالم على الخريطة';
+            pinsBtn.onclick = () => toggleNearbyMapMarkers();
+            headerActions.appendChild(pinsBtn);
+
+            const osmBtn = document.createElement('button');
+            osmBtn.type = 'button';
+            osmBtn.className = 'nearby-icon-btn';
+            osmBtn.title = 'جلب معالم وشوارع إضافية من الخريطة الحية';
+            osmBtn.onclick = () => {
+                if (currentNearbyState.lat !== null && currentNearbyState.lon !== null) {
+                    enrichNearbyFromOverpass(
+                        currentNearbyState.lat,
+                        currentNearbyState.lon,
+                        currentNearbyState.radiusKm,
+                        activeNearbyRequestToken
+                    );
+                }
+            };
+            headerActions.appendChild(osmBtn);
+
+            if (variant === 'floating') {
+                const minBtn = document.createElement('button');
+                minBtn.type = 'button';
+                minBtn.className = 'nearby-icon-btn';
+                minBtn.title = 'تصغير قائمة المعالم القريبة';
+                minBtn.textContent = '—';
+                minBtn.onclick = () => toggleMapNearbyPanel(false);
+                headerActions.appendChild(minBtn);
+            }
+
+            header.appendChild(headerActions);
+            wrapper.appendChild(header);
+
+            // Controls bar (Tabs + Filter + Radius)
+            const controls = document.createElement('div');
+            controls.className = 'nearby-controls-bar';
+
+            const tabsRow = document.createElement('div');
+            tabsRow.className = 'nearby-tabs-row';
+            const categoryDefs = [
+                { id: 'all',      label: 'الكل' },
+                { id: 'facility', label: '🏢 منشآت' },
+                { id: 'street',   label: '🛣️ شوارع' },
+                { id: 'landmark', label: '📍 معالم' }
+            ];
+            const tabButtons = {};
+            categoryDefs.forEach(def => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'nearby-tab-btn';
+                const lbl = document.createElement('span');
+                lbl.textContent = def.label;
+                const cnt = document.createElement('span');
+                cnt.className = 'nearby-tab-count';
+                cnt.textContent = '0';
+                btn.appendChild(lbl);
+                btn.appendChild(cnt);
+                btn.onclick = () => setNearbyCategory(def.id);
+                tabsRow.appendChild(btn);
+                tabButtons[def.id] = { btn, cnt };
+            });
+            controls.appendChild(tabsRow);
+
+            const toolbarRow = document.createElement('div');
+            toolbarRow.className = 'nearby-toolbar-row';
+
+            const filterInput = document.createElement('input');
+            filterInput.type = 'text';
+            filterInput.className = 'nearby-filter-input';
+            filterInput.placeholder = 'تصفية باسم المنشأة، الشارع، أو المعلم...';
+            filterInput.autocomplete = 'off';
+            filterInput.oninput = (e) => {
+                currentNearbyState.filterText = e.target.value || '';
+                renderAllNearbyHosts(hostEl);
+                renderNearbyMapMarkers();
+            };
+            toolbarRow.appendChild(filterInput);
+
+            const radiusRow = document.createElement('div');
+            radiusRow.className = 'nearby-radius-row';
+            const radiusLabel = document.createElement('span');
+            radiusLabel.className = 'nearby-radius-label';
+            radiusLabel.textContent = 'نطاق البحث:';
+            radiusRow.appendChild(radiusLabel);
+
+            const radiusGroup = document.createElement('div');
+            radiusGroup.className = 'nearby-radius-group';
+            const radiusChoices = [
+                { val: 0.5, label: '500 م' },
+                { val: 1.0, label: '1 كم' },
+                { val: 2.0, label: '2 كم' },
+                { val: 3.0, label: '3 كم' }
+            ];
+            const radiusButtons = {};
+            radiusChoices.forEach(rc => {
+                const rBtn = document.createElement('button');
+                rBtn.type = 'button';
+                rBtn.className = 'nearby-radius-btn';
+                rBtn.textContent = rc.label;
+                rBtn.onclick = () => setNearbyRadius(rc.val);
+                radiusGroup.appendChild(rBtn);
+                radiusButtons[String(rc.val)] = rBtn;
+            });
+            radiusRow.appendChild(radiusGroup);
+            toolbarRow.appendChild(radiusRow);
+            controls.appendChild(toolbarRow);
+            wrapper.appendChild(controls);
+
+            // Scrollable items list
+            const listEl = document.createElement('div');
+            listEl.className = 'nearby-list-scroll';
+            wrapper.appendChild(listEl);
+
+            hostEl.appendChild(wrapper);
+            hostEl._ui = {
+                subText,
+                pinsBtn,
+                osmBtn,
+                tabButtons,
+                filterInput,
+                radiusButtons,
+                listEl
+            };
+            return hostEl._ui;
+        }
+
+        function renderNearbyHost(hostEl, variant, activeInputHost) {
+            if (!hostEl || currentNearbyState.lat === null) return;
+            const ui = ensureNearbyHostStructure(hostEl, variant);
+
+            const areaName = currentNearbyState.placeDisplayName || 'الموقع المحدد';
+            const radiusTxt = formatRadiusLabel(currentNearbyState.radiusKm);
+            ui.subText.textContent = `بالقرب من: ${areaName} • نطاق ${radiusTxt}${currentNearbyState.wasAutoExpanded ? ' (توسيع تلقائي)' : ''}`;
+
+            ui.pinsBtn.textContent = currentNearbyState.showMapMarkers ? '👁️ العلامات' : '👁️‍🗨️ مخفية';
+            ui.pinsBtn.classList.toggle('is-active', !!currentNearbyState.showMapMarkers);
+
+            if (navigator.onLine) {
+                ui.osmBtn.style.display = 'inline-flex';
+                ui.osmBtn.textContent = currentNearbyState.osmLoading ? '⏳' : '🌐';
+                ui.osmBtn.disabled = !!currentNearbyState.osmLoading;
+            } else {
+                ui.osmBtn.style.display = 'none';
+            }
+
+            const counts = {
+                all: currentNearbyState.all.length,
+                facility: currentNearbyState.facilities.length,
+                street: currentNearbyState.streets.length,
+                landmark: currentNearbyState.landmarks.length
+            };
+            Object.keys(ui.tabButtons).forEach(cat => {
+                const entry = ui.tabButtons[cat];
+                entry.cnt.textContent = String(counts[cat] || 0);
+                entry.btn.classList.toggle('active', currentNearbyState.activeCategory === cat);
+            });
+
+            Object.keys(ui.radiusButtons).forEach(rKey => {
+                const rVal = parseFloat(rKey);
+                ui.radiusButtons[rKey].classList.toggle('active', Math.abs(currentNearbyState.radiusKm - rVal) < 0.05);
+            });
+
+            if (hostEl !== activeInputHost && ui.filterInput.value !== currentNearbyState.filterText) {
+                ui.filterInput.value = currentNearbyState.filterText;
+            }
+
+            const items = getFilteredNearbyItems();
+            const listNodes = [];
+
+            if (items.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'nearby-empty-state';
+                const msg = document.createElement('div');
+                msg.textContent = currentNearbyState.filterText
+                    ? 'لا توجد نتائج مطابقة لعبارة التصفية الحالية.'
+                    : `لا توجد معالم مسجلة ضمن نطاق ${radiusTxt}.`;
+                empty.appendChild(msg);
+
+                if (!currentNearbyState.filterText && currentNearbyState.radiusKm < 3.0) {
+                    const nextR = currentNearbyState.radiusKm < 1.0 ? 1.0 : (currentNearbyState.radiusKm < 2.0 ? 2.0 : 3.0);
+                    const expandBtn = document.createElement('button');
+                    expandBtn.type = 'button';
+                    expandBtn.className = 'nearby-expand-btn';
+                    expandBtn.textContent = `توسيع نطاق البحث إلى ${formatRadiusLabel(nextR)}`;
+                    expandBtn.onclick = () => setNearbyRadius(nextR);
+                    empty.appendChild(expandBtn);
+                }
+                listNodes.push(empty);
+            } else {
+                const limit = Math.min(items.length, currentNearbyState.displayLimit || 120);
+                for (let i = 0; i < limit; i++) {
+                    const item = items[i];
+                    const meta = item._meta || NEARBY_TYPE_META.landmark;
+                    const row = document.createElement('div');
+                    row.className = 'nearby-item' + (currentNearbyState.selectedKey === item._key ? ' active' : '');
+
+                    row.onclick = () => focusNearbyItem(item);
+
+                    const main = document.createElement('div');
+                    main.className = 'nearby-item-main';
+
+                    const iconBox = document.createElement('div');
+                    iconBox.className = 'nearby-item-icon';
+                    iconBox.style.background = meta.bg;
+                    iconBox.style.color = meta.color;
+                    iconBox.textContent = meta.icon;
+                    main.appendChild(iconBox);
+
+                    const info = document.createElement('div');
+                    info.className = 'nearby-item-info';
+
+                    const nameEl = document.createElement('div');
+                    nameEl.className = 'nearby-item-name';
+                    nameEl.textContent = item.name;
+                    nameEl.title = item.name;
+                    info.appendChild(nameEl);
+
+                    const metaRow = document.createElement('div');
+                    metaRow.className = 'nearby-item-meta';
+
+                    const typeBadge = document.createElement('span');
+                    typeBadge.className = 'nearby-item-type-badge';
+                    typeBadge.style.background = meta.bg;
+                    typeBadge.style.color = meta.color;
+                    typeBadge.textContent = meta.label;
+                    metaRow.appendChild(typeBadge);
+
+                    const distSpan = document.createElement('span');
+                    distSpan.className = 'nearby-item-dist';
+                    distSpan.textContent = `• ${formatNearbyDistance(item.dist)}`;
+                    metaRow.appendChild(distSpan);
+
+                    if (item.subInfo) {
+                        const subSpan = document.createElement('span');
+                        subSpan.style.color = '#64748B';
+                        subSpan.textContent = `• ${item.subInfo}`;
+                        metaRow.appendChild(subSpan);
+                    }
+
+                    info.appendChild(metaRow);
+                    main.appendChild(info);
+                    row.appendChild(main);
+
+                    const actions = document.createElement('div');
+                    actions.className = 'nearby-item-actions';
+
+                    const focusBtn = document.createElement('button');
+                    focusBtn.type = 'button';
+                    focusBtn.className = 'nearby-focus-btn';
+                    focusBtn.title = 'تحديد هذا المعلم كوجهة بحث رئيسية';
+                    focusBtn.textContent = '🎯 اختيار';
+                    focusBtn.onclick = (ev) => {
+                        ev.stopPropagation();
+                        selectMapAreaSearchItem(item.lat, item.lon, item.name, false);
+                    };
+                    actions.appendChild(focusBtn);
+                    row.appendChild(actions);
+
+                    listNodes.push(row);
+                }
+
+                if (items.length > limit) {
+                    const moreBtn = document.createElement('button');
+                    moreBtn.type = 'button';
+                    moreBtn.className = 'nearby-expand-btn';
+                    moreBtn.style.alignSelf = 'center';
+                    moreBtn.style.marginTop = '4px';
+                    moreBtn.textContent = `عرض المزيد (${items.length - limit} متبقية)`;
+                    moreBtn.onclick = () => {
+                        currentNearbyState.displayLimit += 120;
+                        renderAllNearbyHosts();
+                    };
+                    listNodes.push(moreBtn);
+                }
+            }
+
+            ui.listEl.replaceChildren(...listNodes);
+        }
+
+        function syncCardNearbyHost(activeInputHost) {
+            const card = document.getElementById('mapResultCardBox');
+            if (card) {
+                const btnNearby = card.querySelector('[data-narrow-tab="nearby"]');
+                if (btnNearby) {
+                    btnNearby.textContent = `🧭 القريبة (${currentNearbyState.all.length})`;
+                }
+            }
+            const cardHost = document.getElementById('cardNearbyHost');
+            const mapArea = document.getElementById('mapArea');
+            const isWide = mapArea && mapArea.classList.contains('wide-map');
+            if (!cardHost) return;
+            if (isWide || currentNearbyState.lat === null) {
+                cardHost.style.display = 'none';
+                return;
+            }
+            cardHost.style.display = 'block';
+            renderNearbyHost(cardHost, 'card', activeInputHost);
+        }
+
+        function renderAllNearbyHosts(activeInputHost = null) {
+            if (currentNearbyState.lat === null) return;
+
+            const floatingPanel = document.getElementById('mapNearbyPanel');
+            if (floatingPanel) {
+                renderNearbyHost(floatingPanel, 'floating', activeInputHost);
+            }
+
+            const panelNearby = document.getElementById('panelNearbyWrapper');
+            if (panelNearby) {
+                panelNearby.classList.add('is-active');
+                renderNearbyHost(panelNearby, 'panel', activeInputHost);
+            }
+
+            syncCardNearbyHost(activeInputHost);
+            syncNearbyFloatingVisibility();
+        }
+
+        function updateWideMapClass() {
+            const mapArea = document.getElementById('mapArea');
+            if (!mapArea) return;
+            const isWide = mapArea.clientWidth >= 900;
+            const changed = mapArea.classList.contains('wide-map') !== isWide;
+            mapArea.classList.toggle('wide-map', isWide);
+            if (changed) {
+                syncCardNearbyHost();
+                syncNearbyFloatingVisibility();
             }
         }
 
@@ -4902,6 +6539,7 @@
                 closeMapAreaAutocomplete();
             }
 
+            updateWideMapClass();
             forceMapResize();
         }
 
@@ -4916,10 +6554,10 @@
 
         // دالة استكشاف واستخراج اسم المكان الدقيق (منشأة، شارع، حي) عند النقر على الخريطة
         async function resolveClickPlaceName(lat, lon) {
-            // 1. فحص المعالم المحلية الموثقة بالأردن إذا كان النقر ملاصقاً لمنشأة معروفة (ضمن 80 متراً)
+            // 1. فحص المعالم المحلية الموثقة بالأردن إذا كان النقر ملاصقاً لمنشأة أو شارع معروف (ضمن 100 متر)
             if (typeof localLandmarks !== 'undefined' && localLandmarks.length > 0) {
                 let closestLm = null;
-                let minDist = 0.08; // 80 meters
+                let minDist = 0.10; // 100 meters
                 for (let lm of localLandmarks) {
                     const d = calculateDistance(lat, lon, lm.lat, lm.lon);
                     if (d < minDist) {
@@ -4928,76 +6566,79 @@
                     }
                 }
                 if (closestLm) {
+                    const meta = getNearbyTypeMeta(closestLm.type, closestLm.name);
                     return {
                         name: closestLm.name,
                         type: closestLm.type || 'landmark',
-                        icon: '🏢',
-                        desc: `معلم في العاصمة عمان`
+                        icon: meta.icon || '🏢',
+                        desc: `${meta.label} في العاصمة عمان`
                     };
                 }
             }
 
-            // 2. استعلام عكسي تفصيلي فائق الدقة (zoom=18 مع تفاصيل العنوان كاملة)
-            try {
-                const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 4500);
-                const revRes = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=18&addressdetails=1&accept-language=ar`, {
-                    signal: controller.signal
-                });
-                clearTimeout(timeoutId);
-                if (revRes.ok) {
-                    const revData = await revRes.json();
-                    if (revData) {
-                        const addr = revData.address || {};
-                        const establishment = revData.name || addr.amenity || addr.shop || addr.building || addr.office || addr.tourism || addr.leisure || addr.healthcare || addr.craft;
-                        const street = addr.road || addr.street || addr.pedestrian || addr.footway;
-                        const suburb = addr.neighbourhood || addr.suburb || addr.district || addr.quarter || addr.town || addr.village;
+            // 2. استعلام عكسي تفصيلي سريع عند توفر الاتصال (مهلة 2.2 ثانية لمنع أي تأخير)
+            if (navigator.onLine) {
+                try {
+                    const controller = new AbortController();
+                    const timeoutId = setTimeout(() => controller.abort(), 2200);
+                    const revRes = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=18&addressdetails=1&accept-language=ar`, {
+                        signal: controller.signal
+                    });
+                    clearTimeout(timeoutId);
+                    if (revRes.ok) {
+                        const revData = await revRes.json();
+                        if (revData) {
+                            const addr = revData.address || {};
+                            const establishment = revData.name || addr.amenity || addr.shop || addr.building || addr.office || addr.tourism || addr.leisure || addr.healthcare || addr.craft;
+                            const street = addr.road || addr.street || addr.pedestrian || addr.footway;
+                            const suburb = addr.neighbourhood || addr.suburb || addr.district || addr.quarter || addr.town || addr.village;
 
-                        let title = '';
-                        let icon = '📍';
-                        let type = 'location';
+                            let title = '';
+                            let icon = '📍';
+                            let type = 'location';
 
-                        if (establishment && street && establishment !== street) {
-                            title = `${establishment} (${street})`;
-                            icon = '🏢';
-                            type = 'establishment';
-                        } else if (establishment) {
-                            title = suburb ? `${establishment} - ${suburb}` : establishment;
-                            icon = '🏢';
-                            type = 'establishment';
-                        } else if (street) {
-                            title = suburb ? `${street} - ${suburb}` : street;
-                            icon = '🛣️';
-                            type = 'street';
-                        } else if (suburb) {
-                            title = suburb;
-                            icon = '🏘️';
-                            type = 'neighborhood';
-                        } else if (revData.display_name) {
-                            const cleanParts = revData.display_name.split(',')
-                                .map(p => p.trim())
-                                .filter(p => !p.startsWith("قضاء") && p !== "الأردن" && !/^\d{5}$/.test(p));
-                            title = cleanParts.slice(0, 2).join(', ');
-                        }
+                            if (establishment && street && establishment !== street) {
+                                title = `${establishment} (${street})`;
+                                icon = '🏢';
+                                type = 'establishment';
+                            } else if (establishment) {
+                                title = suburb ? `${establishment} - ${suburb}` : establishment;
+                                icon = '🏢';
+                                type = 'establishment';
+                            } else if (street) {
+                                title = suburb ? `${street} - ${suburb}` : street;
+                                icon = '🛣️';
+                                type = 'street';
+                            } else if (suburb) {
+                                title = suburb;
+                                icon = '🏘️';
+                                type = 'neighborhood';
+                            } else if (revData.display_name) {
+                                const cleanParts = revData.display_name.split(',')
+                                    .map(p => p.trim())
+                                    .filter(p => !p.startsWith("قضاء") && p !== "الأردن" && !/^\d{5}$/.test(p));
+                                title = cleanParts.slice(0, 2).join(', ');
+                            }
 
-                        if (title) {
-                            return {
-                                name: title,
-                                type: type,
-                                icon: icon,
-                                desc: revData.display_name ? revData.display_name.split(',').slice(0, 3).join(', ') : 'موقع محدد'
-                            };
+                            if (title) {
+                                return {
+                                    name: title,
+                                    type: type,
+                                    icon: icon,
+                                    desc: revData.display_name ? revData.display_name.split(',').slice(0, 3).join(', ') : 'موقع محدد'
+                                };
+                            }
                         }
                     }
+                } catch(e) {
+                    console.warn("Reverse geocode fetch failed:", e);
                 }
-            } catch(e) {
-                console.warn("Reverse geocode fetch failed:", e);
             }
 
-            // 3. فحص الأحياء والمناطق المحلية من قاعدة البيانات المدمجة (ضمن 350 متراً)
+            // 3. فحص الأحياء والمناطق المحلية من قاعدة البيانات المدمجة (ضمن 600 متر)
             if (typeof ammanAreas !== 'undefined' && ammanAreas.length > 0) {
                 let closestArea = null;
-                let minAreaDist = 0.35; // 350 meters
+                let minAreaDist = 0.60; // 600 meters
                 for (let ar of ammanAreas) {
                     const d = calculateDistance(lat, lon, ar.lat, ar.lon);
                     if (d < minAreaDist) {
@@ -5015,7 +6656,29 @@
                 }
             }
 
-            // 4. خيار احتياطي باعتماد اللواء التابع له الإحداثي
+            // 4. أقرب معلم أو شارع محلي ضمن 350 متر كاحتياط فوري دون اتصال
+            if (typeof localLandmarks !== 'undefined' && localLandmarks.length > 0) {
+                let nearLm = null;
+                let minLmDist = 0.35;
+                for (let lm of localLandmarks) {
+                    const d = calculateDistance(lat, lon, lm.lat, lm.lon);
+                    if (d < minLmDist) {
+                        minLmDist = d;
+                        nearLm = lm;
+                    }
+                }
+                if (nearLm) {
+                    const meta = getNearbyTypeMeta(nearLm.type, nearLm.name);
+                    return {
+                        name: `بالقرب من ${nearLm.name}`,
+                        type: nearLm.type || 'landmark',
+                        icon: meta.icon || '📍',
+                        desc: `${meta.label} في عمان`
+                    };
+                }
+            }
+
+            // 5. خيار احتياطي باعتماد اللواء التابع له الإحداثي
             const targetLiwa = getLiwaForCoords(lat, lon);
             return {
                 name: targetLiwa ? `موقع في ${targetLiwa}` : "الموقع المحدد على الخريطة",
@@ -5094,6 +6757,7 @@
                 markers = [];
                 currentOriginMarker = null;
                 clearBranchMarkers();
+                clearNearbyMarkers();
                 currentRouteLine = null;
             }
 
@@ -5140,33 +6804,53 @@
                 else if (displayName.includes('حي') || displayName.includes('منطقة') || displayName.includes('ضاحية')) placeIcon = '🏘️';
                 else placeIcon = '🏢';
 
-                const targetPopupContent = `
-                    <div style="font-family:'Tajawal',sans-serif; text-align:right; min-width:200px; padding:6px 4px;">
-                        <div style="display:flex; align-items:center; gap:5px; font-size:0.75rem; color:#059669; font-weight:800; margin-bottom:4px;">
-                            <span>${placeIcon}</span> <span>المكان المحدد</span>
-                        </div>
-                        <div style="font-size:0.95rem; font-weight:800; color:#0D2E58; margin-bottom:5px; line-height:1.35;">
-                            ${displayName}
-                        </div>
-                        ${targetLiwa ? `
-                            <div style="display:flex; align-items:center; gap:4px; font-size:0.75rem; color:#64748B; background:#F8FAFC; padding:3px 6px; border-radius:4px; border:1px solid #E2E8F0;">
-                                <span>🏛️</span> <span>التبعية الإدارية: <b>${targetLiwa}</b></span>
-                            </div>
-                        ` : ''}
-                    </div>
-                `;
+                const targetPopupContent = document.createElement('div');
+                targetPopupContent.style.cssText = "font-family:'Tajawal',sans-serif; text-align:right; min-width:200px; padding:6px 4px; direction:rtl;";
+
+                const popBadge = document.createElement('div');
+                popBadge.style.cssText = 'display:flex; align-items:center; gap:5px; font-size:0.75rem; color:#059669; font-weight:800; margin-bottom:4px;';
+                const popBadgeIcon = document.createElement('span');
+                popBadgeIcon.textContent = placeIcon;
+                const popBadgeLabel = document.createElement('span');
+                popBadgeLabel.textContent = 'المكان المحدد';
+                popBadge.appendChild(popBadgeIcon);
+                popBadge.appendChild(popBadgeLabel);
+                targetPopupContent.appendChild(popBadge);
+
+                const popName = document.createElement('div');
+                popName.style.cssText = 'font-size:0.95rem; font-weight:800; color:#0D2E58; margin-bottom:5px; line-height:1.35;';
+                popName.textContent = displayName;
+                targetPopupContent.appendChild(popName);
+
+                if (targetLiwa) {
+                    const popLiwa = document.createElement('div');
+                    popLiwa.style.cssText = 'display:flex; align-items:center; gap:4px; font-size:0.75rem; color:#64748B; background:#F8FAFC; padding:3px 6px; border-radius:4px; border:1px solid #E2E8F0;';
+                    const liwaIcon = document.createElement('span');
+                    liwaIcon.textContent = '🏛️';
+                    const liwaText = document.createElement('span');
+                    liwaText.textContent = 'التبعية الإدارية: ';
+                    const liwaBold = document.createElement('b');
+                    liwaBold.textContent = targetLiwa;
+                    liwaText.appendChild(liwaBold);
+                    popLiwa.appendChild(liwaIcon);
+                    popLiwa.appendChild(liwaText);
+                    targetPopupContent.appendChild(popLiwa);
+                }
 
                 originMarker = L.marker([placeLat, placeLon], {icon: originIcon, zIndexOffset: 1000}).addTo(stationMap)
                     .bindPopup(targetPopupContent);
                 markers.push(originMarker);
                 currentOriginMarker = originMarker;
 
-                // Draw a pulsing target circle
+                // Draw a pulsing target circle matching the active nearby search radius
+                const activeRadiusMeters = (!isInitialLoad && currentNearbyState && currentNearbyState.radiusKm)
+                    ? Math.round(currentNearbyState.radiusKm * 1000)
+                    : 350;
                 const pulseCircle = L.circle([placeLat, placeLon], {
-                    color: '#22C55E',
+                    color: '#10B981',
                     fillColor: '#22C55E',
-                    fillOpacity: 0.15,
-                    radius: 350,
+                    fillOpacity: 0.08,
+                    radius: activeRadiusMeters,
                     weight: 2,
                     dashArray: '6, 6'
                 }).addTo(stationMap);
@@ -5201,6 +6885,12 @@
             // إظهار علامات فروع المنشأة الأخرى إن وجدت
             if (!isInitialLoad && placeDisplayName) {
                 renderEstablishmentBranchMarkers(placeDisplayName, placeLat, placeLon);
+            }
+
+            // إظهار علامات وقائمة المنشآت والشوارع والمعالم القريبة حول النتيجة أو المنطقة المنقورة
+            if (!isInitialLoad) {
+                renderNearbyMapMarkers();
+                renderAllNearbyHosts();
             }
 
             // ضبط وتكبير الخريطة: عند ظهور النتيجة الأولى فقط يتم تكبير الخريطة على حجم اللواء
@@ -5270,22 +6960,26 @@
         function renderPlacesPanel(matches, isInitialTopList = false) {
             const container = document.getElementById('matchingPlacesList');
             if (!container) return;
-            container.innerHTML = '';
+            container.replaceChildren();
             currentSearchMatches = matches || [];
 
             if (currentSearchMatches.length === 0) {
-                container.innerHTML = `
-                    <div style="padding: 1.25rem; text-align: center; color: var(--text-muted); font-size: 0.85rem;">
-                        لا توجد مواقع مطابقة للبحث الحالية.
-                    </div>
-                `;
+                const empty = document.createElement('div');
+                empty.style.cssText = 'padding: 1.25rem; text-align: center; color: var(--text-muted); font-size: 0.85rem;';
+                empty.textContent = 'لا توجد مواقع مطابقة للبحث الحالية.';
+                container.appendChild(empty);
                 return;
             }
 
             if (isInitialTopList) {
                 const header = document.createElement('div');
                 header.style.cssText = 'padding: 0.45rem 0.6rem; font-size: 0.82rem; font-weight: 800; color: #1E40AF; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: var(--radius-md); margin-bottom: 0.5rem; text-align: center; display: flex; align-items: center; justify-content: center; gap: 6px;';
-                header.innerHTML = `<span>🔥</span> <span>الأماكن الأكثر بحثاً في محافظة العاصمة</span>`;
+                const hIcon = document.createElement('span');
+                hIcon.textContent = '🔥';
+                const hTxt = document.createElement('span');
+                hTxt.textContent = 'الأماكن الأكثر بحثاً في محافظة العاصمة';
+                header.appendChild(hIcon);
+                header.appendChild(hTxt);
                 container.appendChild(header);
             }
 
@@ -5299,15 +6993,29 @@
 
                 item.onclick = () => selectPlaceMatch(idx, false);
 
-                item.innerHTML = `
-                    <div style="display: flex; align-items: center; gap: 0.5rem;">
-                        <span class="place-icon" style="font-size: 1.2rem;">${match.icon || '📍'}</span>
-                        <div style="flex:1;">
-                            <div class="list-item-name" style="font-size: 0.9rem; font-weight: 700; color: var(--primary);">${match.name}</div>
-                            <div class="list-item-dist" style="font-size: 0.78rem; color: var(--text-secondary);">${match.desc || 'موقع محدد'}</div>
-                        </div>
-                    </div>
-                `;
+                const row = document.createElement('div');
+                row.style.cssText = 'display: flex; align-items: center; gap: 0.5rem;';
+                const iconSpan = document.createElement('span');
+                iconSpan.className = 'place-icon';
+                iconSpan.style.fontSize = '1.2rem';
+                iconSpan.textContent = match.icon || '📍';
+
+                const textWrap = document.createElement('div');
+                textWrap.style.flex = '1';
+                const nameEl = document.createElement('div');
+                nameEl.className = 'list-item-name';
+                nameEl.style.cssText = 'font-size: 0.9rem; font-weight: 700; color: var(--primary);';
+                nameEl.textContent = match.name || '';
+                const descEl = document.createElement('div');
+                descEl.className = 'list-item-dist';
+                descEl.style.cssText = 'font-size: 0.78rem; color: var(--text-secondary);';
+                descEl.textContent = match.desc || 'موقع محدد';
+
+                textWrap.appendChild(nameEl);
+                textWrap.appendChild(descEl);
+                row.appendChild(iconSpan);
+                row.appendChild(textWrap);
+                item.appendChild(row);
                 container.appendChild(item);
             });
         }
@@ -5603,6 +7311,9 @@
                     stations: uniqueStations
                 };
 
+                // Discover all nearby facilities, streets & landmarks around this point
+                refreshNearbyForPoint(placeLat, placeLon, placeDisplayName);
+
                 // Render main station card for Panel 2
                 if (uniqueStations.length > 0) {
                     renderStationHeroCard(uniqueStations[0], placeLat, placeLon, placeDisplayName);
@@ -5709,19 +7420,43 @@
              }
 
              initOrUpdateMap(31.95, 35.92, null);
+             updateWideMapClass();
              
              if ('ResizeObserver' in window) {
                  const ro = new ResizeObserver(() => {
+                     updateWideMapClass();
                      forceMapResize();
                  });
                  if (mapArea) ro.observe(mapArea);
              }
 
              // تسخين فهرس البحث مسبقاً في وقت خمول المتصفح لتصفير زمن أول نقرة تماماً
+             const initSearchAndQueryParam = () => {
+                 ensureSearchIndex();
+                 try {
+                     const params = new URLSearchParams(window.location.search);
+                     const qParam = (params.get('q') || '').trim();
+                     if (qParam) {
+                         const placeInput = document.getElementById('placeInput');
+                         const mapInput = document.getElementById('mapAreaSearchInput');
+                         if (placeInput) placeInput.value = qParam;
+                         if (mapInput) {
+                             mapInput.value = qParam;
+                             toggleMapAreaClearBtn(true);
+                         }
+                         if (mapArea && mapArea.classList.contains('fullscreen-mode')) {
+                             executeDirectMapSearch(qParam);
+                         } else {
+                             findNearestStation();
+                         }
+                     }
+                 } catch(e) {}
+             };
+
              if ('requestIdleCallback' in window) {
-                 requestIdleCallback(() => ensureSearchIndex(), { timeout: 1500 });
+                 requestIdleCallback(initSearchAndQueryParam, { timeout: 1200 });
              } else {
-                 setTimeout(() => ensureSearchIndex(), 150);
+                 setTimeout(initSearchAndQueryParam, 150);
              }
         }
 

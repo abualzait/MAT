@@ -2388,7 +2388,7 @@
                     <span>MAT</span>
                     <span style="font-size: 0.8rem; font-weight: 600; color: var(--secondary); background: rgba(0,109,57,0.1); padding: 2px 8px; border-radius: 6px;">دليل المراكز الأمنية</span>
                 </h1>
-                <p>حقيبة الأدوات المساعدة — تحديد المواقع جغرافياً <span class="version-tag">الإصدار 1.46.26</span></p>
+                <p>حقيبة الأدوات المساعدة — تحديد المواقع جغرافياً <span class="version-tag">الإصدار 1.46.27</span></p>
             </div>
         </div>
         <div class="header-actions">
@@ -4044,7 +4044,7 @@
             
             try {
                 // Fetch nearest police stations to this place (limit to 11)
-                const rawStations = await getPoliceStationsNear(selectedPlace.lat, selectedPlace.lon);
+                const rawStations = await getPoliceStationsNear(selectedPlace.lat, selectedPlace.lon, selectedPlace.name);
                 const stations = rawStations.slice(0, 11);
                 splitScreenState.stationsAround = stations;
                 
@@ -7253,7 +7253,13 @@
             }, { timeout: 10000 });
         }
 
-        async function getPoliceStationsNear(placeLat, placeLon) {
+        async function getPoliceStationsNear(placeLat, placeLon, placeDisplayName = '') {
+            const placeInfo = getPlaceAdminInfo(placeLat, placeLon, placeDisplayName);
+            const normLiwa = (s) => normalizeArabic(s || '').replace(/لواء/g, '').trim();
+            const normDir = (s) => normalizeArabic(s || '').replace(/مديرية|شرطة/g, '').trim();
+            const targetLiwa = normLiwa(placeInfo && placeInfo.liwa);
+            const targetDir = normDir(placeInfo && placeInfo.directorate);
+
             const isActualPoliceStation = (name) => {
                 const lowerName = name.toLowerCase();
                 const excludeKeywords = [
@@ -7272,14 +7278,19 @@
                 const dist = calculateDistance(placeLat, placeLon, st.lat, st.lon);
                 const name = st.name || "مركز شرطة";
                 const priority = (name.includes('مركز') || name.includes('مخفر')) ? 0.8 : 0;
-                return { ...st, actualDist: dist, dist: dist - priority, isCurated };
+                const stLiwa = normLiwa(st.mutasarrifiya);
+                const stDir = normDir(st.directorate);
+                const sameLiwa = Boolean(targetLiwa && stLiwa && (stLiwa === targetLiwa || stLiwa.includes(targetLiwa) || targetLiwa.includes(stLiwa)));
+                const sameDir = Boolean(targetDir && stDir && (stDir === targetDir || stDir.includes(targetDir) || targetDir.includes(stDir)));
+                const jurisdictionTier = sameLiwa ? 0 : (sameDir ? 1 : 2);
+                return { ...st, actualDist: dist, dist: dist - priority, jurisdictionTier, isCurated };
             };
 
             let stationsWithDist = curatedStations
                 .filter(st => isActualPoliceStation(st.name))
                 .map(st => processStation(st, true));
 
-            stationsWithDist.sort((a,b) => a.dist - b.dist);
+            stationsWithDist.sort((a, b) => (a.jurisdictionTier - b.jurisdictionTier) || (a.dist - b.dist));
 
             let uniqueStations = [];
             let seenLocs = new Set();
@@ -7301,7 +7312,7 @@
             }
 
             try {
-                let uniqueStations = await getPoliceStationsNear(placeLat, placeLon);
+                let uniqueStations = await getPoliceStationsNear(placeLat, placeLon, placeDisplayName);
 
                 // Save search state globally
                 currentSearch = {

@@ -1000,6 +1000,34 @@
             padding: 3px 8px !important;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
         }
+        .target-station-tooltip {
+            background: rgba(6, 78, 59, 0.94) !important;
+            color: #ffffff !important;
+            border: 1.5px solid #34D399 !important;
+            border-radius: 8px !important;
+            font-family: 'Tajawal', sans-serif !important;
+            font-size: 0.84rem !important;
+            font-weight: 700 !important;
+            padding: 5px 11px !important;
+            box-shadow: 0 4px 14px rgba(5, 150, 105, 0.32) !important;
+            text-align: center !important;
+        }
+        .target-station-tooltip::before {
+            border-top-color: rgba(6, 78, 59, 0.94) !important;
+        }
+        .station-boundary-tooltip {
+            background: rgba(255, 255, 255, 0.96) !important;
+            color: #0D2E58 !important;
+            border: 1.5px solid rgba(13, 46, 88, 0.28) !important;
+            border-radius: 7px !important;
+            font-family: 'Tajawal', sans-serif !important;
+            font-size: 0.78rem !important;
+            font-weight: 700 !important;
+            padding: 4px 9px !important;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18) !important;
+            text-align: right !important;
+            direction: rtl !important;
+        }
 
         /* ═══ MAP FULLSCREEN BUTTON & CONTROLS ═══ */
         .map-fullscreen-btn {
@@ -1082,12 +1110,12 @@
         /* ═══ MAP FLOATING QUICK ACTIONS (FOCUS TARGET & ALL BRANCHES) ═══ */
         .map-quick-actions {
             position: absolute;
-            top: 86px;
+            top: 82px;
             left: 14px;
             z-index: 1000;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 6px;
             direction: rtl;
             pointer-events: none;
         }
@@ -1099,9 +1127,9 @@
             -webkit-backdrop-filter: blur(8px);
             border: 1px solid rgba(13, 46, 88, 0.18);
             border-radius: 8px;
-            padding: 7px 12px;
+            padding: 6px 11px;
             font-family: 'Tajawal', sans-serif;
-            font-size: 0.82rem;
+            font-size: 0.79rem;
             font-weight: 700;
             color: #0D2E58;
             cursor: pointer;
@@ -1150,6 +1178,32 @@
         .map-action-btn.btn-branches.active .action-badge {
             background: #ffffff;
             color: #D97706;
+        }
+
+        .map-action-btn.btn-shading-mode {
+            background: rgba(236, 253, 245, 0.96);
+            border-color: #6EE7B7;
+            color: #065F46;
+        }
+
+        .map-action-btn.btn-shading-mode:hover,
+        .map-action-btn.btn-shading-mode.mode-stations {
+            background: #059669;
+            color: #ffffff;
+            border-color: #047857;
+            box-shadow: 0 6px 16px rgba(5, 150, 105, 0.28);
+        }
+
+        .map-action-btn.btn-shading-mode.mode-liwas {
+            background: rgba(239, 246, 255, 0.96);
+            border-color: #93C5FD;
+            color: #1E3A8A;
+        }
+
+        .map-action-btn.btn-shading-mode.mode-liwas:hover {
+            background: #1D4ED8;
+            color: #ffffff;
+            border-color: #1E40AF;
         }
 
         .btn-card-view-all-branches {
@@ -1421,6 +1475,9 @@
                 width: auto;
                 max-width: none;
                 transform: none;
+            }
+            #mapArea.fullscreen-mode .map-quick-actions {
+                top: 112px;
             }
         }
 
@@ -1827,7 +1884,7 @@
             left: 16px;
             z-index: 1000;
             width: 375px;
-            max-height: calc(100% - 178px);
+            max-height: calc(100% - 244px);
             background: rgba(255, 255, 255, 0.97);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
@@ -2388,7 +2445,7 @@
                     <span>MAT</span>
                     <span style="font-size: 0.8rem; font-weight: 600; color: var(--secondary); background: rgba(0,109,57,0.1); padding: 2px 8px; border-radius: 6px;">دليل المراكز الأمنية</span>
                 </h1>
-                <p>حقيبة الأدوات المساعدة — تحديد المواقع جغرافياً <span class="version-tag">الإصدار 1.46.27</span></p>
+                <p>حقيبة الأدوات المساعدة — تحديد المواقع جغرافياً <span class="version-tag">الإصدار 1.46.29</span></p>
             </div>
         </div>
         <div class="header-actions">
@@ -2409,7 +2466,7 @@
                 <span>🚪</span> <span>الدخول</span>
             </a>
             <div class="autocomplete-wrapper">
-                <input type="text" id="placeInput" placeholder="مثال: الجامعة الأردنية، شارع مكة، العبدلي..." onkeypress="handleKeyPress(event)" onkeydown="handleKeyDown(event)" oninput="handleInput(event)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true">
+                <input type="text" id="placeInput" placeholder="ابحث عن أي معلم، منشأة، صيدلية، مقهى، منطقة، أو شارع..." onkeypress="handleKeyPress(event)" onkeydown="handleKeyDown(event)" oninput="handleInput(event)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true">
                 <ul id="autocompleteResults" class="autocomplete-results"></ul>
             </div>
             <button id="searchBtn" onclick="findNearestStation()">
@@ -2510,7 +2567,7 @@
                         <div class="map-search-bar-inner">
                             <span class="map-search-icon" onclick="triggerMapAreaSearch()" title="بحث عن المنطقة" style="cursor: pointer;">🔍</span>
                             <input type="text" id="mapAreaSearchInput" class="map-search-input"
-                                   placeholder="ابحث عن صرح أكاديمي، جامعة، منطقة، دوار، أو مركز أمني..."
+                                   placeholder="ابحث عن أي معلم، صيدلية، مقهى، دائرة، منطقة، شارع، أو مركز أمني..."
                                    autocomplete="off"
                                    autocorrect="off"
                                    autocapitalize="off"
@@ -2537,11 +2594,15 @@
                         <span>🧭</span> <span id="mapNearbyPillText">المعالم القريبة</span>
                     </button>
 
-                    <!-- Map Floating Quick Actions (Focus Target & View All Branches) -->
+                    <!-- Map Floating Quick Actions (Focus Target, Shading Mode & View All Branches) -->
                     <div id="mapQuickActions" class="map-quick-actions">
                         <button type="button" id="mapFocusTargetBtn" class="map-action-btn btn-focus-target" onclick="focusTargetPlaceOnMap()" title="التقريب المباشر لموقع المكان المطلوب" style="display: none;">
                             <span class="action-icon">🎯</span>
                             <span class="action-text">تقريب للمكان</span>
+                        </button>
+                        <button type="button" id="mapShadingModeBtn" class="map-action-btn btn-shading-mode" onclick="cycleBoundaryShadingMode()" title="تبديل تظليل حدود المراكز الأمنية القريبة والألوية" style="display: none;">
+                            <span class="action-icon">🛡️</span>
+                            <span class="action-text" id="mapShadingModeText">المراكز + الألوية</span>
                         </button>
                         <button type="button" id="mapViewAllBranchesBtn" class="map-action-btn btn-branches" onclick="showAllBranchesOnMap()" title="مشاهدة جميع فروع المنشأة على الخريطة" style="display: none;">
                             <span class="action-icon">🏢</span>
@@ -2892,6 +2953,41 @@
                 .trim();
         }
 
+        function normalizeSearchText(text) {
+            if (!text) return "";
+            return normalizeArabic(String(text))
+                .replace(/[ؤئء]/g, "ء")
+                .replace(/['’"`\-–—_.,،\/\\():&+!?#@\[\]{}|~]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        function stripArabicAl(word) {
+            if (!word) return "";
+            if (word.length > 3 && word.startsWith("ال")) {
+                return word.slice(2);
+            }
+            return word;
+        }
+
+        function extractQueryVariants(query) {
+            const raw = String(query || "").trim();
+            if (!raw) return [];
+            const variants = [raw];
+            const beforeSep = raw.split(/[-–—،,\(|]/)[0].trim();
+            if (beforeSep && beforeSep.length >= 2 && !variants.includes(beforeSep)) {
+                variants.push(beforeSep);
+            }
+            const words = raw.split(/[\s،,]+/).filter(w => w.trim().length > 0);
+            if (words.length >= 3) {
+                const firstTwo = words.slice(0, 2).join(" ");
+                if (firstTwo.length >= 3 && !variants.includes(firstTwo)) {
+                    variants.push(firstTwo);
+                }
+            }
+            return variants;
+        }
+
         function levenshteinDistance(a, b) {
             const matrix = [];
             for (let i = 0; i <= b.length; i++) matrix[i] = [i];
@@ -2996,26 +3092,53 @@
             
             // Streets / Highways
             if (key === 'highway') {
+                if (value === 'bus_stop') return { text: "موقف باص / نقل", bg: "#FEE2E2", color: "#B91C1C", icon: "🚌" };
                 return { text: "شارع / طريق", bg: "#FEFCBF", color: "#B7791F", icon: "🛣️" };
+            }
+
+            // Government & Offices
+            if (key === 'office' || (key === 'building' && (value === 'government' || value === 'public' || value === 'commercial'))) {
+                if (value === 'government' || value === 'public') {
+                    return { text: "منشأة / دائرة حكومية", bg: "#FED7D7", color: "#9B2C2C", icon: "🏛️" };
+                }
+                return { text: "مبنى / مؤسسة", bg: "#E0F2FE", color: "#075985", icon: "🏢" };
             }
             
             // Shops and Commercial
             if (key === 'shop' || value === 'supermarket' || value === 'mall' || value === 'marketplace' || value === 'convenience' || value === 'department_store') {
                 if (value === 'mall') return { text: "مركز تجاري / مول", bg: "#E2E8F0", color: "#4A5568", icon: "🛍️" };
-                if (value === 'supermarket') return { text: "سوبرماركت", bg: "#E2E8F0", color: "#4A5568", icon: "🛒" };
+                if (value === 'supermarket' || value === 'convenience') return { text: "سوبرماركت", bg: "#FEF3C7", color: "#B45309", icon: "🛒" };
+                if (value === 'bakery' || value === 'pastry') return { text: "مخبز / حلويات", bg: "#FFEDD5", color: "#9A3412", icon: "🥖" };
+                if (value === 'coffee' || value === 'tea') return { text: "مقهى / قهوة", bg: "#FEF3C7", color: "#78350F", icon: "☕" };
                 if (value === 'marketplace') return { text: "سوق", bg: "#E2E8F0", color: "#4A5568", icon: "🏪" };
                 return { text: "محل تجاري / معرض", bg: "#E2E8F0", color: "#4A5568", icon: "🛍️" };
             }
             
-            // Amenities / Facilities (restaurants, cafes, banks, etc.)
-            if (key === 'amenity') {
-                const foodAmenity = ['restaurant', 'cafe', 'fast_food', 'food_court'];
+            // Amenities / Facilities (restaurants, cafes, banks, fuel, pharmacies, etc.)
+            if (key === 'amenity' || key === 'healthcare') {
+                if (value === 'cafe') return { text: "مقهى / كافيه", bg: "#FEF3C7", color: "#78350F", icon: "☕" };
+                const foodAmenity = ['restaurant', 'fast_food', 'food_court', 'ice_cream'];
                 if (foodAmenity.includes(value)) {
-                    return { text: "مطعم / مقهى", bg: "#FEEBC8", color: "#C05621", icon: "🍴" };
+                    return { text: "مطعم / مأكولات", bg: "#FEEBC8", color: "#C05621", icon: "🍴" };
                 }
-                const healthAmenity = ['hospital', 'clinic', 'doctors', 'pharmacy'];
-                if (healthAmenity.includes(value)) {
+                if (value === 'pharmacy' || key === 'healthcare' && value === 'pharmacy') {
+                    return { text: "صيدلية", bg: "#FCE7F3", color: "#9D174D", icon: "💊" };
+                }
+                const healthAmenity = ['hospital', 'clinic', 'doctors'];
+                if (healthAmenity.includes(value) || key === 'healthcare') {
                     return { text: "منشأة صحية", bg: "#FED7D7", color: "#9B2C2C", icon: "🏥" };
+                }
+                if (value === 'fuel' || value === 'charging_station') {
+                    return { text: "محطة وقود / شحن", bg: "#E0F2FE", color: "#0369A1", icon: "⛽" };
+                }
+                if (value === 'bank' || value === 'atm') {
+                    return { text: "بنك / مصرف", bg: "#E0F2FE", color: "#075985", icon: "🏦" };
+                }
+                if (value === 'townhall' || value === 'courthouse' || value === 'embassy' || value === 'post_office' || value === 'public_building') {
+                    return { text: "منشأة / دائرة حكومية", bg: "#FED7D7", color: "#9B2C2C", icon: "🏛️" };
+                }
+                if (value === 'bus_station') {
+                    return { text: "مجمع / محطة نقل", bg: "#FEE2E2", color: "#B91C1C", icon: "🚌" };
                 }
                 const eduAmenity = ['school', 'university', 'college', 'kindergarten', 'library'];
                 if (eduAmenity.includes(value)) {
@@ -3028,6 +3151,11 @@
                 return { text: "خدمات / معلم", bg: "#EDF2F7", color: "#4A5568", icon: "📍" };
             }
 
+            // Leisure / Parks
+            if (key === 'leisure') {
+                return { text: "حديقة / ترفيه", bg: "#D1FAE5", color: "#065F46", icon: "🌳" };
+            }
+
             // Tourism / Attractions
             if (key === 'tourism' || key === 'historic') {
                 if (value === 'hotel' || value === 'hostel' || value === 'motel') {
@@ -3036,7 +3164,7 @@
                 return { text: "معلم سياحي / أثري", bg: "#FAF5FF", color: "#6B46C1", icon: "🏛️" };
             }
             
-            return { text: "معلم / موقع", bg: "#EDF2F7", color: "#4A5568", icon: "📍" };
+            return { text: "معلم / علامة خريطة", bg: "#EDF2F7", color: "#4A5568", icon: "📍" };
         }
 
         var searchIndexReady = false;
@@ -3093,6 +3221,38 @@
             return NEARBY_TYPE_META.landmark;
         }
 
+        const TYPE_SEARCH_KEYWORDS = {
+            government: 'حكومي وزارة دائرة مؤسسة government ministry',
+            hospital: 'مستشفى طبي عيادة hospital medical clinic',
+            clinic: 'عيادة مركز صحي clinic',
+            pharmacy: 'صيدلية pharmacy',
+            university: 'جامعة كلية university college',
+            education: 'مدرسة معهد تعليمي school institute academy',
+            kindergarten: 'روضة اطفال kindergarten',
+            nursery: 'حضانة nursery',
+            mall: 'مول مركز تجاري mall shopping center',
+            supermarket: 'سوبرماركت تسوق بقالة supermarket grocery',
+            market: 'سوق محل تجاري market shop',
+            bank: 'بنك مصرف صراف bank atm',
+            hotel: 'فندق اقامة hotel',
+            restaurant: 'مطعم مأكولات restaurant food',
+            cafe: 'مقهى كافيه قهوة cafe coffee',
+            bakery: 'مخبز حلويات معجنات bakery sweets',
+            roastery: 'محمصة قهوة مكسرات roastery coffee',
+            bus_station: 'مجمع باصات نقل محطة bus station transit',
+            mosque: 'مسجد جامع mosque',
+            park: 'حديقة منتزه park garden',
+            attraction: 'معلم سياحي اثري متحف attraction museum',
+            circle: 'دوار ميدان circle roundabout',
+            neighborhood: 'حي منطقة ضاحية neighborhood area',
+            street: 'شارع طريق جادة street road st rd'
+        };
+
+        function buildNoAlText(text) {
+            if (!text) return '';
+            return text.split(/\s+/).map(stripArabicAl).join(' ').trim();
+        }
+
         // فهرسة بحث عالية الأداء مع تسريع الفرز والبحث الفوري (أقل من 3 مللي ثانية)
         function ensureSearchIndex() {
             if (searchIndexReady) return;
@@ -3108,9 +3268,12 @@
                         l._outsideAmman = true;
                         continue;
                     }
-                    l._clean = normalizeArabic(l.name || '');
-                    l._cleanEn = l.nameEn ? normalizeArabic(l.nameEn) : '';
-                    l._s = (l._clean + ' ' + l._cleanEn).trim();
+                    l._clean = normalizeSearchText(l.name || '');
+                    l._cleanEn = l.nameEn ? normalizeSearchText(l.nameEn) : '';
+                    l._nameSearch = (l._clean + ' ' + l._cleanEn).trim();
+                    l._noAlSearch = buildNoAlText(l._nameSearch);
+                    l._metaSearch = normalizeSearchText(TYPE_SEARCH_KEYWORDS[l.type] || '');
+                    l._s = (l._nameSearch + ' ' + l._metaSearch).trim();
                     l._lat = Number(l.lat);
                     l._lon = Number(l.lon);
 
@@ -3164,10 +3327,14 @@
             if (typeof curatedStations !== 'undefined') {
                 for (let i = 0; i < curatedStations.length; i++) {
                     const s = curatedStations[i];
-                    s._clean = normalizeArabic(s.name || '');
-                    s._cleanEn = s.nameEn ? normalizeArabic(s.nameEn) : '';
-                    s._dirClean = s.directorate ? normalizeArabic(s.directorate) : '';
-                    s._s = (s._clean + ' ' + s._cleanEn + ' ' + s._dirClean).trim();
+                    s._clean = normalizeSearchText(s.name || '');
+                    s._cleanEn = s.nameEn ? normalizeSearchText(s.nameEn) : '';
+                    s._dirClean = s.directorate ? normalizeSearchText(s.directorate) : '';
+                    s._liwaClean = s.mutasarrifiya ? normalizeSearchText(s.mutasarrifiya) : '';
+                    s._nameSearch = (s._clean + ' ' + s._cleanEn).trim();
+                    s._noAlSearch = buildNoAlText(s._nameSearch);
+                    s._metaSearch = (s._dirClean + ' ' + s._liwaClean + ' مركز امني شرطة police station').trim();
+                    s._s = (s._nameSearch + ' ' + s._metaSearch).trim();
                     indexedCuratedStations.push(s);
                 }
             }
@@ -3179,10 +3346,15 @@
                         a._outsideAmman = true;
                         continue;
                     }
-                    a._clean = normalizeArabic(a.name || '');
-                    a._closestClean = a.closest ? normalizeArabic(a.closest) : '';
-                    a._liwaClean = a.liwa ? normalizeArabic(a.liwa) : '';
-                    a._s = (a._clean + ' ' + a._closestClean + ' ' + a._liwaClean).trim();
+                    a._clean = normalizeSearchText(a.name || '');
+                    a._cleanEn = a.nameEn ? normalizeSearchText(a.nameEn) : '';
+                    a._closestClean = a.closest ? normalizeSearchText(a.closest) : '';
+                    a._liwaClean = a.liwa ? normalizeSearchText(a.liwa) : '';
+                    a._dirClean = a.directorate ? normalizeSearchText(a.directorate) : '';
+                    a._nameSearch = (a._clean + ' ' + a._cleanEn).trim();
+                    a._noAlSearch = buildNoAlText(a._nameSearch);
+                    a._metaSearch = (a._closestClean + ' ' + a._liwaClean + ' ' + a._dirClean).trim();
+                    a._s = (a._nameSearch + ' ' + a._metaSearch).trim();
                     indexedAmmanAreas.push(a);
 
                     const aLat = Number(a.lat);
@@ -3198,7 +3370,7 @@
                             lon: aLon,
                             subInfo: [a.liwa, a.directorate].filter(Boolean).join(' • '),
                             _clean: a._clean,
-                            _cleanEn: '',
+                            _cleanEn: a._cleanEn,
                             _s: a._s,
                             _meta: areaMeta,
                             _category: areaMeta.category,
@@ -3212,10 +3384,95 @@
             searchIndexReady = true;
         }
 
+        const STOPWORDS_SEARCH = new Set(['of', 'the', 'and', 'in', 'at', 'for', 'to', 'on', 'a', 'an', 'في', 'من', 'على', 'علي', 'عن', 'الى', 'الي', 'و', 'مع']);
+        const GENERIC_QUERY_WORDS = new Set([
+            'شارع', 'طريق', 'دوار', 'ميدان', 'حي', 'منطقه', 'عمان', 'الاردن', 'مركز', 'وزاره', 'داءره', 'مءسسه', 'حكومي',
+            'جامعه', 'كليه', 'مدرسه', 'معهد', 'اكاديميه', 'صيدليه', 'مطعم', 'مقهي', 'كافيه', 'قهوه', 'فندق', 'بنك', 'مصرف',
+            'مستشفي', 'عياده', 'مول', 'سوق', 'سوبرماركت', 'مسجد', 'جامع', 'حديقه', 'محطه', 'فرع',
+            'st', 'street', 'rd', 'road', 'ave', 'amman', 'jordan', 'station', 'center', 'centre', 'ministry', 'department',
+            'university', 'college', 'school', 'academy', 'pharmacy', 'restaurant', 'cafe', 'coffee', 'house', 'hotel',
+            'bank', 'hospital', 'clinic', 'mall', 'market', 'supermarket', 'mosque', 'park', 'gas', 'petrol', 'rooftop',
+            'of', 'the', 'and', 'in', 'at', 'for', 'al', 'el', 'في', 'من', 'علي', 'عن', 'الي', 'و', 'مع'
+        ]);
+
+        function scoreIndexedCandidate(item, cleanQ, qWords, qWordsNoAl, userWantsStreet) {
+            const nameStr = item._nameSearch || item._clean || '';
+            const noAlStr = item._noAlSearch || nameStr;
+            const fullStr = item._s || nameStr;
+            const fullNoAlStr = buildNoAlText(fullStr);
+
+            const sigWords = qWords.filter(w => !STOPWORDS_SEARCH.has(w));
+            const checkWords = sigWords.length > 0 ? sigWords : qWords;
+            const checkWordsNoAl = checkWords.map(stripArabicAl);
+
+            let matchedInName = 0;
+            let matchedInFull = 0;
+            let hasDistinctiveMatch = false;
+            let wordBoundaryHits = 0;
+
+            for (let i = 0; i < checkWords.length; i++) {
+                const qw = checkWords[i];
+                const qwNoAl = checkWordsNoAl[i];
+                const inName = nameStr.includes(qw) || (qwNoAl.length >= 2 && noAlStr.includes(qwNoAl));
+                const inFull = inName || fullStr.includes(qw) || (qwNoAl.length >= 2 && fullNoAlStr.includes(qwNoAl));
+
+                if (inName) {
+                    matchedInName++;
+                    if ((' ' + nameStr).includes(' ' + qw) || (qwNoAl.length >= 2 && (' ' + noAlStr).includes(' ' + qwNoAl))) {
+                        wordBoundaryHits++;
+                    }
+                    if (qw.length >= 3 && !GENERIC_QUERY_WORDS.has(qw)) {
+                        hasDistinctiveMatch = true;
+                    }
+                }
+                if (inFull) {
+                    matchedInFull++;
+                    if (qw.length >= 3 && !GENERIC_QUERY_WORDS.has(qw)) {
+                        hasDistinctiveMatch = true;
+                    }
+                }
+            }
+
+            if (matchedInFull === 0) return null;
+
+            const allMatched = (matchedInFull === checkWords.length);
+            const isPartialMultiWord = !allMatched && checkWords.length >= 2 && matchedInName >= Math.ceil(checkWords.length * 0.6) && hasDistinctiveMatch;
+
+            if (!allMatched && !isPartialMultiWord) return null;
+
+            let score = allMatched ? 500 : (140 + matchedInName * 75);
+
+            // Exact & prefix boosts
+            if (item._clean === cleanQ || item._cleanEn === cleanQ) {
+                score += 1000;
+            } else if (item._clean.startsWith(cleanQ) || (item._cleanEn && item._cleanEn.startsWith(cleanQ))) {
+                score += 450;
+            } else if (item._clean.includes(cleanQ) || (item._cleanEn && item._cleanEn.includes(cleanQ))) {
+                score += 260;
+            }
+
+            if (matchedInName === checkWords.length) {
+                score += 220;
+            }
+            score += wordBoundaryHits * 35;
+
+            // Prioritize non-street POIs & marks over generic streets unless user explicitly searched a street
+            const isStreetType = (item.type === 'street' || item.type === 'bridge' || item.type === 'intersection');
+            if (!isStreetType) {
+                score += userWantsStreet ? 40 : 180;
+            } else if (userWantsStreet) {
+                score += 120;
+            }
+
+            // Slight preference for concise canonical names
+            score += Math.max(0, 35 - (item._clean ? item._clean.length * 0.35 : 0));
+            return { score, allMatched };
+        }
+
         function searchAllIndexedPlaces(query) {
             ensureSearchIndex();
 
-            const cleanQ = normalizeArabic(query || '');
+            const cleanQ = normalizeSearchText(query || '');
             if (!cleanQ) {
                 return { academic: [], stations: [], areas: [], landmarks: [] };
             }
@@ -3229,74 +3486,79 @@
             if (qWords.length === 0) {
                 return { academic: [], stations: [], areas: [], landmarks: [] };
             }
+            const qWordsNoAl = qWords.map(stripArabicAl);
+            const userWantsStreet = qWords.some(w => ['شارع', 'طريق', 'جاده', 'st', 'street', 'rd', 'road'].includes(w));
 
-            // 1. بحث الصروح الأكاديمية (فائق السرعة على مصفوفة مهيأة)
-            const academic = [];
-            for (let i = 0; i < indexedAcademicLandmarks.length; i++) {
-                const item = indexedAcademicLandmarks[i];
-                let match = true;
-                for (let qw of qWords) {
-                    if (!item._s.includes(qw)) { match = false; break; }
+            const rankList = (sourceArr, limit, extraBoostFn = null) => {
+                const fullScored = [];
+                const partialScored = [];
+                for (let i = 0; i < sourceArr.length; i++) {
+                    const item = sourceArr[i];
+                    const res = scoreIndexedCandidate(item, cleanQ, qWords, qWordsNoAl, userWantsStreet);
+                    if (res) {
+                        let sc = res.score;
+                        if (extraBoostFn) sc += extraBoostFn(item);
+                        if (res.allMatched) fullScored.push({ item, score: sc });
+                        else partialScored.push({ item, score: sc });
+                    }
                 }
-                if (match) {
-                    academic.push(item);
-                    if (academic.length >= 25) break;
-                }
-            }
+                const chosen = fullScored.length > 0 ? fullScored : partialScored;
+                chosen.sort((a, b) => b.score - a.score);
+                return chosen.slice(0, limit).map(x => {
+                    x.item._lastScore = x.score;
+                    return x.item;
+                });
+            };
 
-            // 2. بحث المراكز الأمنية
-            const stations = [];
-            for (let i = 0; i < indexedCuratedStations.length; i++) {
-                const item = indexedCuratedStations[i];
-                let match = true;
-                for (let qw of qWords) {
-                    if (!item._s.includes(qw)) { match = false; break; }
-                }
-                if (match) {
-                    stations.push(item);
-                    if (stations.length >= 6) break;
-                }
-            }
-
-            // 3. بحث المناطق السكنية والدواوير
-            const areas = [];
-            for (let i = 0; i < indexedAmmanAreas.length; i++) {
-                const item = indexedAmmanAreas[i];
-                let match = true;
-                for (let qw of qWords) {
-                    if (!item._s.includes(qw)) { match = false; break; }
-                }
-                if (match) {
-                    areas.push(item);
-                    if (areas.length >= 25) break;
-                }
-            }
-
-            // 4. بحث المعالم الأخرى
-            const landmarks = [];
-            for (let i = 0; i < indexedOtherLandmarks.length; i++) {
-                const item = indexedOtherLandmarks[i];
-                let match = true;
-                for (let qw of qWords) {
-                    if (!item._s.includes(qw)) { match = false; break; }
-                }
-                if (match) {
-                    landmarks.push(item);
-                    if (landmarks.length >= 35) break;
-                }
-            }
-
-            // إعطاء الأولوية للجامعات والكليات الكبرى في فئة الصروح الأكاديمية
-            academic.sort((a, b) => {
-                const aIsUniv = a.type === 'university' || (a._clean && (a._clean.startsWith('جامع') || a._clean.includes('جامع')));
-                const bIsUniv = b.type === 'university' || (b._clean && (b._clean.startsWith('جامع') || b._clean.includes('جامع')));
-                if (aIsUniv && !bIsUniv) return -1;
-                if (!aIsUniv && bIsUniv) return 1;
-                return 0;
+            // 1. بحث الصروح الأكاديمية
+            const academic = rankList(indexedAcademicLandmarks, 20, (a) => {
+                const isUniv = a.type === 'university' || (a._clean && a._clean.includes('جامع'));
+                return isUniv ? 60 : 0;
             });
 
+            // 2. بحث المراكز الأمنية
+            const stations = rankList(indexedCuratedStations, 6);
+
+            // 3. بحث المناطق السكنية والدواوير
+            const areas = rankList(indexedAmmanAreas, 20);
+
+            // 4. بحث المعالم والمنشآت (مع إعطاء الأولوية للمعالم غير الشوارع قبل تعبئة الشوارع)
+            const fullLandmarks = [];
+            const partialLandmarks = [];
+            for (let i = 0; i < indexedOtherLandmarks.length; i++) {
+                const item = indexedOtherLandmarks[i];
+                const res = scoreIndexedCandidate(item, cleanQ, qWords, qWordsNoAl, userWantsStreet);
+                if (res) {
+                    if (res.allMatched) fullLandmarks.push({ item, score: res.score });
+                    else partialLandmarks.push({ item, score: res.score });
+                }
+            }
+            const chosenLandmarks = fullLandmarks.length > 0 ? fullLandmarks : partialLandmarks;
+            chosenLandmarks.sort((a, b) => b.score - a.score);
+
+            let landmarks = [];
+            if (userWantsStreet) {
+                landmarks = chosenLandmarks.slice(0, 35).map(x => {
+                    x.item._lastScore = x.score;
+                    return x.item;
+                });
+            } else {
+                const nonStreets = [];
+                const streets = [];
+                for (let entry of chosenLandmarks) {
+                    const isSt = entry.item.type === 'street' || entry.item.type === 'bridge' || entry.item.type === 'intersection';
+                    entry.item._lastScore = entry.score;
+                    if (isSt) streets.push(entry.item);
+                    else nonStreets.push(entry.item);
+                }
+                landmarks = nonStreets.slice(0, 25);
+                if (landmarks.length < 35) {
+                    landmarks = landmarks.concat(streets.slice(0, 35 - landmarks.length));
+                }
+            }
+
             const result = { academic, stations, areas, landmarks };
-            if (searchResultsCache.size > 150) {
+            if (searchResultsCache.size > 200) {
                 searchResultsCache.clear();
             }
             searchResultsCache.set(cleanQ, result);
@@ -3506,6 +3768,55 @@
                 });
             }
 
+            // 5. Group: Live Map Marks & POIs (Photon + Nominatim + ArcGIS)
+            if (apiMatches && apiMatches.length > 0) {
+                hasResults = true;
+                const header = document.createElement('li');
+                header.className = 'autocomplete-category';
+                header.style.background = '#ECFDF5';
+                header.style.color = '#065F46';
+                header.textContent = '📍 معالم وعلامات الخريطة المباشرة';
+                resultsContainer.appendChild(header);
+
+                apiMatches.forEach(am => {
+                    const li = document.createElement('li');
+                    li.className = 'autocomplete-item';
+
+                    const nameRow = document.createElement('div');
+                    nameRow.className = 'autocomplete-name';
+
+                    const titleSpan = document.createElement('span');
+                    titleSpan.textContent = `${am.icon || '📍'} ${am.name}`;
+
+                    const badgeSpan = document.createElement('span');
+                    badgeSpan.style.cssText = 'font-size: 0.7rem; background: #D1FAE5; color: #065F46; padding: 2px 6px; border-radius: 4px; font-weight: bold;';
+                    badgeSpan.textContent = am.badgeText || 'علامة على الخريطة';
+
+                    nameRow.appendChild(titleSpan);
+                    nameRow.appendChild(badgeSpan);
+                    li.appendChild(nameRow);
+
+                    if (am.desc) {
+                        const descEl = document.createElement('div');
+                        descEl.className = 'autocomplete-desc';
+                        descEl.textContent = am.desc;
+                        li.appendChild(descEl);
+                    }
+
+                    li.onclick = () => {
+                        selectTopSearchCandidate(am.lat, am.lon, am.name, am.desc || am.badgeText, am.icon || '📍', am.type || 'api');
+                    };
+                    resultsContainer.appendChild(li);
+                });
+            } else if (arguments[5] === true) {
+                hasResults = true;
+                const loadingLi = document.createElement('li');
+                loadingLi.className = 'autocomplete-item';
+                loadingLi.style.cssText = 'color: #64748B; text-align: center; font-size: 0.84rem; cursor: default;';
+                loadingLi.textContent = '⏳ جاري البحث في معالم وعلامات الخريطة...';
+                resultsContainer.appendChild(loadingLi);
+            }
+
             if (hasResults) {
                 resultsContainer.classList.add('active');
             } else {
@@ -3513,20 +3824,45 @@
             }
         }
 
+        var placeInputOnlineTimer = null;
+        var placeInputSearchSeq = 0;
+
         async function handleInput(e) {
             clearTimeout(debounceTimer);
+            clearTimeout(placeInputOnlineTimer);
             const query = (e.target.value || '').trim();
             const resultsContainer = document.getElementById('autocompleteResults');
             if (!query || query.length < 2) {
+                placeInputSearchSeq++;
                 if (resultsContainer) {
                     resultsContainer.classList.remove('active');
                     resultsContainer.innerHTML = '';
                 }
                 return;
             }
+            const reqSeq = ++placeInputSearchSeq;
             debounceTimer = setTimeout(() => {
                 const results = searchAllIndexedPlaces(query);
-                renderAutocomplete(results.stations, results.areas, [], results.landmarks, results.academic);
+                const hasLocal = results.academic.length + results.stations.length + results.areas.length + results.landmarks.length > 0;
+                const willFetchOnline = navigator.onLine && query.length >= 2;
+                renderAutocomplete(results.stations, results.areas, [], results.landmarks, results.academic, !hasLocal && willFetchOnline);
+
+                if (willFetchOnline) {
+                    const cached = onlinePoiSearchCache.get(normalizeSearchText(query));
+                    if (cached) {
+                        const filteredApi = filterOutDuplicateApiMatches(cached, results);
+                        renderAutocomplete(results.stations, results.areas, filteredApi, results.landmarks, results.academic, false);
+                    } else {
+                        placeInputOnlineTimer = setTimeout(async () => {
+                            const apiMatches = await searchOnlineMapMarks(query, { timeoutMs: 2400 });
+                            if (reqSeq !== placeInputSearchSeq) return;
+                            const liveInput = (document.getElementById('placeInput')?.value || '').trim();
+                            if (liveInput !== query) return;
+                            const filteredApi = filterOutDuplicateApiMatches(apiMatches, results);
+                            renderAutocomplete(results.stations, results.areas, filteredApi, results.landmarks, results.academic, false);
+                        }, 240);
+                    }
+                }
             }, 30);
         }
 
@@ -3549,8 +3885,267 @@
             return R * c;
         }
 
+        const onlinePoiSearchCache = new Map();
+
+        function mapArcgisTypeToBadge(typeStr) {
+            const t = String(typeStr || '').toLowerCase();
+            if (t.includes('pharmacy')) return { icon: '💊', text: 'صيدلية' };
+            if (t.includes('hospital') || t.includes('medical') || t.includes('clinic')) return { icon: '🏥', text: 'منشأة صحية' };
+            if (t.includes('coffee') || t.includes('cafe')) return { icon: '☕', text: 'مقهى / كافيه' };
+            if (t.includes('restaurant') || t.includes('food')) return { icon: '🍴', text: 'مطعم / مأكولات' };
+            if (t.includes('petrol') || t.includes('gas') || t.includes('fuel') || t.includes('charging')) return { icon: '⛽', text: 'محطة وقود / شحن' };
+            if (t.includes('government') || t.includes('ministry') || t.includes('embassy') || t.includes('courthouse')) return { icon: '🏛️', text: 'منشأة حكومية' };
+            if (t.includes('bank') || t.includes('atm')) return { icon: '🏦', text: 'بنك / مصرف' };
+            if (t.includes('hotel') || t.includes('lodging')) return { icon: '🏨', text: 'فندق / إقامة' };
+            if (t.includes('school') || t.includes('university') || t.includes('college')) return { icon: '🎓', text: 'تعليمي' };
+            if (t.includes('mall') || t.includes('shopping') || t.includes('grocery') || t.includes('supermarket') || t.includes('store')) return { icon: '🛍️', text: 'تسوق / متجر' };
+            if (t.includes('mosque') || t.includes('worship')) return { icon: '🕌', text: 'مسجد' };
+            if (t.includes('park')) return { icon: '🌳', text: 'حديقة / منتزه' };
+            if (t.includes('bus') || t.includes('transit')) return { icon: '🚌', text: 'محطة نقل' };
+            if (t.includes('street') || t.includes('road')) return { icon: '🛣️', text: 'شارع / طريق' };
+            return { icon: '📍', text: typeStr ? String(typeStr) : 'علامة على الخريطة' };
+        }
+
+        function mapNominatimTypeToBadge(category, type) {
+            const c = String(category || '').toLowerCase();
+            const v = String(type || '').toLowerCase();
+            return getFeatureBadge({ properties: { osm_key: c, osm_value: v } });
+        }
+
+        function filterOutDuplicateApiMatches(apiMatches, localResults) {
+            if (!apiMatches || apiMatches.length === 0) return [];
+            const localItems = [
+                ...(localResults?.academic || []),
+                ...(localResults?.stations || []),
+                ...(localResults?.areas || []),
+                ...(localResults?.landmarks || [])
+            ];
+            return apiMatches.filter(am => {
+                const amNorm = normalizeSearchText(am.name);
+                return !localItems.some(loc => {
+                    const locLat = Number(loc.lat);
+                    const locLon = Number(loc.lon);
+                    const closeDist = !isNaN(locLat) && !isNaN(locLon) && Math.abs(locLat - am.lat) < 0.0012 && Math.abs(locLon - am.lon) < 0.0012;
+                    const locNorm = normalizeSearchText(loc.name || '');
+                    const locEnNorm = normalizeSearchText(loc.nameEn || '');
+                    const sameName = (locNorm && locNorm === amNorm) || (locEnNorm && locEnNorm === amNorm);
+                    return sameName && closeDist;
+                });
+            });
+        }
+
+        function scoreOnlineCandidate(item, cleanQ, qWords, qWordsNoAl) {
+            const nameNorm = normalizeSearchText(item.name || '');
+            const descNorm = normalizeSearchText(item.desc || '');
+            const combined = (nameNorm + ' ' + descNorm).trim();
+            const combinedNoAl = buildNoAlText(combined);
+
+            let nameHits = 0;
+            let allHits = 0;
+            let distinctiveHits = 0;
+            for (let i = 0; i < qWords.length; i++) {
+                const qw = qWords[i];
+                const qwNoAl = qWordsNoAl[i];
+                const inName = nameNorm.includes(qw) || (qwNoAl.length >= 2 && buildNoAlText(nameNorm).includes(qwNoAl));
+                const inAll = inName || combined.includes(qw) || (qwNoAl.length >= 2 && combinedNoAl.includes(qwNoAl));
+                if (inName) nameHits++;
+                if (inAll) allHits++;
+                if (inAll && qw.length >= 3 && !GENERIC_QUERY_WORDS.has(qw)) {
+                    distinctiveHits++;
+                }
+            }
+
+            // Reject pure generic noise like "Coffee" when user asked "Almond Coffee" and another word was distinctive
+            if (qWords.length >= 2 && distinctiveHits === 0 && nameHits < qWords.length) {
+                return -1;
+            }
+            if (qWords.length >= 1 && allHits === 0 && (item._providerScore || 0) < 90) {
+                return -1;
+            }
+
+            let score = allHits * 150 + nameHits * 120;
+            if (nameNorm === cleanQ) score += 900;
+            else if (nameNorm.startsWith(cleanQ)) score += 450;
+            else if (nameNorm.includes(cleanQ)) score += 260;
+
+            if (allHits === qWords.length) score += 300;
+            if (!item._isStreet) score += 120;
+            score += (item._providerScore || 0) * 0.4;
+            return score;
+        }
+
+        async function fetchWithTimeout(url, timeoutMs = 2800) {
+            const controller = new AbortController();
+            const tid = setTimeout(() => controller.abort(), timeoutMs);
+            try {
+                const res = await fetch(url, { signal: controller.signal });
+                clearTimeout(tid);
+                if (!res.ok) return null;
+                return await res.json();
+            } catch (e) {
+                clearTimeout(tid);
+                return null;
+            }
+        }
+
+        async function queryOnlineProvidersOnce(query, timeoutMs) {
+            const ammanBbox = "35.65,31.20,37.30,32.15";
+            const photonUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&lat=31.95&lon=35.92&bbox=${ammanBbox}&limit=12`;
+            const nominatimUrl = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&viewbox=35.65,32.15,37.30,31.20&bounded=1&format=jsonv2&namedetails=1&limit=12&accept-language=ar,en&email=contact@policefinder.local`;
+            const arcgisUrl = `https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=${encodeURIComponent(query)}&location=35.91,31.95&searchExtent=35.65,31.20,37.30,32.15&countryCode=JOR&outFields=PlaceName,Place_addr,Type,Addr_type&maxLocations=12&f=json`;
+
+            const [photonRes, nomRes, arcgisRes] = await Promise.allSettled([
+                fetchWithTimeout(photonUrl, timeoutMs),
+                fetchWithTimeout(nominatimUrl, timeoutMs),
+                fetchWithTimeout(arcgisUrl, timeoutMs)
+            ]);
+
+            const rawItems = [];
+
+            // 1. Photon results
+            if (photonRes.status === 'fulfilled' && photonRes.value && Array.isArray(photonRes.value.features)) {
+                photonRes.value.features.forEach(feat => {
+                    if (!feat || !feat.geometry || !Array.isArray(feat.geometry.coordinates)) return;
+                    const [lon, lat] = feat.geometry.coordinates;
+                    if (!isCoordsInAmman(lat, lon)) return;
+                    const props = feat.properties || {};
+                    const badge = getFeatureBadge(feat);
+                    const name = props.name || (props.osm_key && props.osm_key !== 'boundary' ? (props.street ? `${badge.text} - ${props.street}` : '') : '');
+                    if (!name) return;
+                    const descParts = [];
+                    if (props.street && props.street !== name) descParts.push(props.street);
+                    if (props.district) descParts.push(props.district);
+                    if (props.city) descParts.push(props.city);
+                    rawItems.push({
+                        name: name,
+                        desc: descParts.length > 0 ? `${badge.text} • ${descParts.join('، ')}` : badge.text,
+                        badgeText: badge.text,
+                        type: 'api',
+                        icon: badge.icon || '📍',
+                        lat: lat,
+                        lon: lon,
+                        _isStreet: props.osm_key === 'highway' && props.osm_value !== 'bus_stop',
+                        _providerScore: 85
+                    });
+                });
+            }
+
+            // 2. Nominatim results
+            if (nomRes.status === 'fulfilled' && Array.isArray(nomRes.value)) {
+                nomRes.value.forEach(item => {
+                    const lat = parseFloat(item.lat);
+                    const lon = parseFloat(item.lon);
+                    if (!isCoordsInAmman(lat, lon)) return;
+                    const nd = item.namedetails || {};
+                    const name = (nd['name:ar'] || nd.name || item.name || (item.display_name ? item.display_name.split(',')[0].trim() : '')).trim();
+                    if (!name) return;
+                    const nameEn = (nd['name:en'] && nd['name:en'] !== name) ? nd['name:en'] : '';
+                    const badge = mapNominatimTypeToBadge(item.category, item.type);
+                    const dispParts = (item.display_name || '').split(',').map(s => s.trim()).filter(s => s && s !== name && s !== 'الأردن' && !/^\d{5}$/.test(s));
+                    const shortAddr = dispParts.slice(0, 2).join('، ');
+                    rawItems.push({
+                        name: nameEn ? `${name}` : name,
+                        nameEn: nameEn,
+                        desc: [badge.text, nameEn, shortAddr].filter(Boolean).join(' • '),
+                        badgeText: badge.text,
+                        type: 'api',
+                        icon: badge.icon || '📍',
+                        lat: lat,
+                        lon: lon,
+                        _isStreet: item.category === 'highway' && item.type !== 'bus_stop',
+                        _providerScore: 90
+                    });
+                });
+            }
+
+            // 3. ArcGIS World Geocoder results (rich POIs: pharmacies, shops, ministries, petrol stations, etc.)
+            if (arcgisRes.status === 'fulfilled' && arcgisRes.value && Array.isArray(arcgisRes.value.candidates)) {
+                arcgisRes.value.candidates.forEach(cand => {
+                    if (!cand || !cand.location) return;
+                    const lat = Number(cand.location.y);
+                    const lon = Number(cand.location.x);
+                    if (!isCoordsInAmman(lat, lon)) return;
+                    if ((cand.score || 0) < 72) return;
+                    const attrs = cand.attributes || {};
+                    const name = (attrs.PlaceName || cand.address || '').trim();
+                    if (!name) return;
+                    const badge = mapArcgisTypeToBadge(attrs.Type);
+                    const addr = (attrs.Place_addr || '').trim();
+                    rawItems.push({
+                        name: name,
+                        desc: addr ? `${badge.text} • ${addr}` : badge.text,
+                        badgeText: badge.text,
+                        type: 'api',
+                        icon: badge.icon || '📍',
+                        lat: lat,
+                        lon: lon,
+                        _isStreet: attrs.Addr_type === 'StreetName' || attrs.Addr_type === 'StreetAddress',
+                        _providerScore: Number(cand.score || 80)
+                    });
+                });
+            }
+
+            return rawItems;
+        }
+
+        async function searchOnlineMapMarks(query, options = {}) {
+            if (!navigator.onLine) return [];
+            const cleanQ = normalizeSearchText(query || '');
+            if (!cleanQ || cleanQ.length < 2) return [];
+
+            if (onlinePoiSearchCache.has(cleanQ)) {
+                return onlinePoiSearchCache.get(cleanQ);
+            }
+
+            const timeoutMs = options.timeoutMs || 2800;
+            const variants = extractQueryVariants(query);
+            let rawItems = await queryOnlineProvidersOnce(variants[0], timeoutMs);
+
+            const qWords = cleanQ.split(/\s+/).filter(w => w.length > 0);
+            const qWordsNoAl = qWords.map(stripArabicAl);
+
+            let scored = rawItems
+                .map(it => ({ item: it, score: scoreOnlineCandidate(it, cleanQ, qWords, qWordsNoAl) }))
+                .filter(x => x.score >= 0);
+
+            // If full query with suffix (e.g. "Junior's - Mecca St" or "JO petrol, gas station") returned 0 good hits, try simplified core variant
+            if (scored.length === 0 && variants.length > 1) {
+                const subItems = await queryOnlineProvidersOnce(variants[1], timeoutMs);
+                const subClean = normalizeSearchText(variants[1]);
+                const subWords = subClean.split(/\s+/).filter(w => w.length > 0);
+                const subWordsNoAl = subWords.map(stripArabicAl);
+                scored = subItems
+                    .map(it => ({ item: it, score: scoreOnlineCandidate(it, subClean, subWords, subWordsNoAl) }))
+                    .filter(x => x.score >= 0);
+            }
+
+            scored.sort((a, b) => b.score - a.score);
+
+            // Deduplicate close / identical results
+            const deduped = [];
+            for (let entry of scored) {
+                const it = entry.item;
+                const itNorm = normalizeSearchText(it.name);
+                const exists = deduped.some(ex => {
+                    const exNorm = normalizeSearchText(ex.name);
+                    const sameCoord = Math.abs(ex.lat - it.lat) < 0.0007 && Math.abs(ex.lon - it.lon) < 0.0007;
+                    return sameCoord && (exNorm === itNorm || exNorm.includes(itNorm) || itNorm.includes(exNorm));
+                });
+                if (!exists) {
+                    deduped.push(it);
+                }
+                if (deduped.length >= 15) break;
+            }
+
+            if (onlinePoiSearchCache.size > 200) {
+                onlinePoiSearchCache.clear();
+            }
+            onlinePoiSearchCache.set(cleanQ, deduped);
+            return deduped;
+        }
+
         async function fetchNominatim(query) {
-            const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&viewbox=35.65,32.15,37.30,31.20&bounded=1&format=json&limit=1&accept-language=ar&email=contact@policefinder.local`;
+            const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&viewbox=35.65,32.15,37.30,31.20&bounded=1&format=jsonv2&namedetails=1&limit=1&accept-language=ar,en&email=contact@policefinder.local`;
             try {
                 const res = await fetch(url);
                 if (!res.ok) return null;
@@ -3562,7 +4157,7 @@
                         return {
                             lat: lat,
                             lon: lon,
-                            display_name: data[0].display_name
+                            display_name: data[0].name || data[0].display_name
                         };
                     }
                 }
@@ -3586,7 +4181,7 @@
                         return {
                             lat: lat,
                             lon: lon,
-                            display_name: (feat.properties.name || "موقع غير معروف") + (feat.properties.city ? `, ${feat.properties.city}` : "")
+                            display_name: (feat.properties.name || feat.properties.street || "موقع غير معروف") + (feat.properties.city ? `, ${feat.properties.city}` : "")
                         };
                     }
                 }
@@ -3597,24 +4192,23 @@
         }
 
         async function flexibleGeocode(place) {
-            // مسار سريع وفوري عبر Photon مع صندوق عمان الجغرافي (استجابة في أقل من 90 مللي ثانية)
-            let result = await fetchPhoton(place);
+            const onlineHits = await searchOnlineMapMarks(place, { timeoutMs: 3500 });
+            if (onlineHits && onlineHits.length > 0) {
+                return {
+                    lat: onlineHits[0].lat,
+                    lon: onlineHits[0].lon,
+                    display_name: onlineHits[0].name
+                };
+            }
+
+            let result = await fetchNominatim(`${place}, عمان`);
             if (result) return result;
 
-            // بحث تكميلي عبر Nominatim مقيد بحدود عمان
-            result = await fetchNominatim(place);
-            if (result) return result;
-
-            result = await fetchNominatim(`${place}, عمان`);
-            if (result) return result;
-
-            const words = place.split(/(?:\s+|،|,)/).filter(w => w.trim().length > 0);
-            if (words.length > 1) {
-                const subQuery = words.slice(0, 3).join(" ");
-                result = await fetchPhoton(subQuery);
+            const variants = extractQueryVariants(place);
+            for (let v of variants) {
+                result = await fetchPhoton(v);
                 if (result) return result;
-
-                result = await fetchNominatim(subQuery);
+                result = await fetchNominatim(v);
                 if (result) return result;
             }
 
@@ -3845,9 +4439,20 @@
         async function gatherSearchMatches(place) {
             let matches = [];
             const results = searchAllIndexedPlaces(place);
+            const cleanQ = normalizeSearchText(place || '');
+            const qWords = cleanQ.split(/\s+/).filter(w => w.length > 0);
+            const qWordsNoAl = qWords.map(stripArabicAl);
+
+            let hasExactLocalMatch = false;
+            const checkExact = (name, nameEn) => {
+                const n1 = normalizeSearchText(name || '');
+                const n2 = normalizeSearchText(nameEn || '');
+                if ((n1 && n1 === cleanQ) || (n2 && n2 === cleanQ)) hasExactLocalMatch = true;
+            };
 
             // 1. Matches from Academic & Universities
             results.academic.forEach(ac => {
+                checkExact(ac.name, ac.nameEn);
                 let badge = 'صرح أكاديمي';
                 if (ac._clean && ac._clean.includes('جامع')) badge = 'جامعة';
                 else if (ac._clean && ac._clean.includes('كلي')) badge = 'كلية جامعية';
@@ -3861,12 +4466,14 @@
                     type: 'academic',
                     icon: '🎓',
                     lat: ac.lat,
-                    lon: ac.lon
+                    lon: ac.lon,
+                    _score: ac._lastScore || 500
                 });
             });
 
             // 2. Matches from local areas
             results.areas.forEach(a => {
+                checkExact(a.name, a.nameEn);
                 const isCircle = a.name.includes('دوار') || a.name.includes('الدوار') || a.name.includes('ميدان');
                 matches.push({
                     name: a.name,
@@ -3874,28 +4481,33 @@
                     type: isCircle ? 'circle' : 'area',
                     icon: isCircle ? '🔄' : '🏘️',
                     lat: a.lat,
-                    lon: a.lon
+                    lon: a.lon,
+                    _score: a._lastScore || 480
                 });
             });
 
             // 3. Matches from curated stations
             results.stations.forEach(s => {
+                checkExact(s.name, s.nameEn);
                 matches.push({
                     name: s.name,
                     desc: `${s.directorate || ''} | ${s.mutasarrifiya || ''}`,
                     type: 'station',
                     icon: '👮',
                     lat: s.lat,
-                    lon: s.lon
+                    lon: s.lon,
+                    _score: s._lastScore || 500
                 });
             });
 
             // 4. Matches from landmarks
             results.landmarks.forEach(l => {
+                checkExact(l.name, l.nameEn);
                 let icon = '🏢';
                 let desc = 'معلم محلي';
                 if (l.type === "hotel") { icon = '🏨'; desc = 'فندق / إقامة'; }
                 else if (l.type === "restaurant") { icon = '🍴'; desc = 'مطعم / مقهى'; }
+                else if (l.type === "cafe") { icon = '☕'; desc = 'مقهى / كافيه'; }
                 else if (l.type === "mall") { icon = '🛍️'; desc = 'مركز تجاري / مول'; }
                 else if (l.type === "supermarket") { icon = '🛒'; desc = 'سوبرماركت / تجاري'; }
                 else if (l.type === "government") { icon = '🏛️'; desc = 'منشأة / دائرة حكومية'; }
@@ -3913,60 +4525,38 @@
                 matches.push({
                     name: l.name,
                     desc: desc,
-                    type: 'landmark',
+                    type: l.type === 'street' ? 'street' : 'landmark',
                     icon: icon,
                     lat: l.lat,
-                    lon: l.lon
+                    lon: l.lon,
+                    _score: l._lastScore || 400
                 });
             });
 
-            // If we have verified local matches, return immediately (zero latency, no network block)
-            if (matches.length > 0) {
-                return matches;
-            }
-
-            // Fallback to Photon API only if zero local matches found
-            if (navigator.onLine) {
-                const ammanBbox = "35.68,31.25,37.26,32.09";
-                const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(place)}&lat=31.95&lon=35.92&bbox=${ammanBbox}&limit=15`;
-                try {
-                    const res = await fetch(url);
-                    if (res.ok) {
-                        const data = await res.json();
-                        if (data && data.features) {
-                            data.features.forEach(feat => {
-                                const [lon, lat] = feat.geometry.coordinates;
-                                const name = feat.properties.name;
-                                if (!name) return;
-                                if (!isCoordsInAmman(lat, lon)) return;
-
-                                const descParts = [];
-                                if (feat.properties.street) descParts.push(feat.properties.street);
-                                if (feat.properties.city) descParts.push(feat.properties.city);
-                                const desc = descParts.join(', ');
-
-                                const badge = getFeatureBadge(feat);
-                                const item = {
-                                    name: name,
-                                    desc: desc || badge.text,
-                                    type: 'api',
-                                    icon: badge.icon || '📍',
-                                    lat: lat,
-                                    lon: lon
-                                };
-
-                                if (!matches.some(m => normalizeArabic(m.name) === normalizeArabic(item.name)) &&
-                                    !matches.some(m => Math.abs(m.lat - item.lat) < 0.0001 && Math.abs(m.lon - item.lon) < 0.0001)) {
-                                    matches.push(item);
-                                }
-                            });
-                        }
-                    }
-                } catch (err) {
-                    console.error("Photon matches error:", err);
+            // 5. Enrich with live map marks (Photon + Nominatim + ArcGIS) when online and not an exact local hit
+            const nonStreetLocalCount = matches.filter(m => m.type !== 'street').length;
+            if (navigator.onLine && (!hasExactLocalMatch || nonStreetLocalCount < 3)) {
+                const onlineMatches = await searchOnlineMapMarks(place, { timeoutMs: 3600 });
+                if (onlineMatches && onlineMatches.length > 0) {
+                    const filteredApi = filterOutDuplicateApiMatches(onlineMatches, results);
+                    filteredApi.forEach(am => {
+                        const sc = scoreOnlineCandidate(am, cleanQ, qWords, qWordsNoAl);
+                        matches.push({
+                            name: am.name,
+                            desc: am.desc || am.badgeText || 'علامة على الخريطة',
+                            badgeText: am.badgeText,
+                            type: 'api',
+                            icon: am.icon || '📍',
+                            lat: am.lat,
+                            lon: am.lon,
+                            _score: sc >= 0 ? sc + 120 : 350
+                        });
+                    });
                 }
             }
 
+            // Sort merged matches by score descending while keeping deduplicated results
+            matches.sort((a, b) => (b._score || 0) - (a._score || 0));
             return matches;
         }
 
@@ -4105,6 +4695,7 @@
             markers.forEach(m => stationMap.removeLayer(m));
             markers = [];
             clearBranchMarkers();
+            clearStationBoundaryShading();
             currentRouteLine = null;
 
             const placeIcon = createSvgIcon('green');
@@ -4137,6 +4728,7 @@
             if (selectedSt && place) {
                 updateMapResultCard(selectedSt, place.lat, place.lon, place.name);
             }
+            updateStationBoundaryShading(stations, index);
 
             // 1. Highlight selected item in List 2
             const stationsContainer = document.getElementById('splitPoliceStationsList');
@@ -4666,9 +5258,10 @@
             }
         }
 
-        // تحديث ظهور وتفاصيل أزرار التحكم السريع على الخريطة (التقريب للمكان / عرض جميع الفروع)
+        // تحديث ظهور وتفاصيل أزرار التحكم السريع على الخريطة (التقريب للمكان / وضع التظليل / عرض جميع الفروع)
         function updateMapActionButtons(placeDisplayName, placeLat, placeLon) {
             const focusBtn = document.getElementById('mapFocusTargetBtn');
+            const shadingBtn = document.getElementById('mapShadingModeBtn');
             const branchesBtn = document.getElementById('mapViewAllBranchesBtn');
             const branchesBadge = document.getElementById('mapViewAllBranchesBadge');
 
@@ -4676,6 +5269,12 @@
             
             if (focusBtn) {
                 focusBtn.style.display = hasValidCoords ? 'flex' : 'none';
+            }
+
+            if (shadingBtn) {
+                const hasNearbyStations = hasValidCoords && currentSearch && Array.isArray(currentSearch.stations) && currentSearch.stations.length > 0;
+                shadingBtn.style.display = hasNearbyStations ? 'flex' : 'none';
+                syncShadingModeButton();
             }
 
             if (branchesBtn) {
@@ -4916,8 +5515,359 @@
         }
 
         var liwaLayerGroup = null;
+        var boundaryShadingMode = 'both'; // 'both' | 'stations' | 'liwas'
+        var lastLiwaShadingTarget = null;
+        var stationBoundaryLayerGroup = null;
+        var stationBoundaryFeatureByName = null;
+        var currentStationShadingList = [];
+        var currentStationShadingSelectedIndex = 0;
+
+        const stationBoundaryColors = {
+            "مركز أمن المدينة": "#DC2626",
+            "مركز أمن المهاجرين": "#D97706",
+            "مركز أمن زهران": "#2563EB",
+            "مركز أمن الشميساني": "#7C3AED",
+            "مركز أمن الحسين": "#0891B2",
+            "مركز أمن النزهة": "#DB2777",
+            "مركز أمن التاج": "#EA580C",
+            "مركز أمن الأشرفية": "#0D9488",
+            "مركز أمن جبل الزهور": "#4F46E5",
+            "مركز أمن الهاشمي": "#65A30D",
+            "مركز أمن ضاحية الرشيد": "#9333EA",
+            "مركز أمن تلاع العلي": "#0284C7",
+            "مركز أمن صويلح": "#E11D48",
+            "مركز أمن أبو نصير": "#D97706",
+            "مركز أمن شفا بدران": "#0D9488",
+            "مركز أمن ماركا": "#F59E0B",
+            "مركز أمن طارق": "#2563EB",
+            "مركز أمن النصر": "#7C3AED",
+            "مركز أمن المنارة": "#EC4899",
+            "مركز أمن أحد": "#0891B2",
+            "مركز أمن البيادر": "#0284C7",
+            "مركز أمن مرج الحمام": "#9333EA",
+            "مركز أمن القويسمة": "#DB2777",
+            "مركز أمن المقابلين": "#EA580C",
+            "مركز أمن الجويدة": "#4F46E5",
+            "مركز أمن اليادودة": "#0D9488",
+            "مركز أمن سحاب": "#0891B2",
+            "مركز أمن ناعور": "#0D9488",
+            "مركز أمن الموقر": "#EA580C",
+            "مركز أمن الجيزة": "#4F46E5"
+        };
+
+        const fallbackStationPalette = [
+            "#2563EB", "#7C3AED", "#D97706", "#DB2777",
+            "#0891B2", "#EA580C", "#4F46E5", "#DC2626",
+            "#0D9488", "#0284C7", "#9333EA", "#65A30D"
+        ];
+
+        function getStationBoundaryColor(stationName) {
+            if (!stationName) return "#64748B";
+            if (stationBoundaryColors[stationName]) return stationBoundaryColors[stationName];
+            const norm = normalizeArabic(stationName);
+            for (const key in stationBoundaryColors) {
+                if (normalizeArabic(key) === norm) return stationBoundaryColors[key];
+            }
+            let hash = 0;
+            for (let i = 0; i < norm.length; i++) {
+                hash = ((hash << 5) - hash + norm.charCodeAt(i)) | 0;
+            }
+            return fallbackStationPalette[Math.abs(hash) % fallbackStationPalette.length];
+        }
+
+        function signedRingArea(ring) {
+            let area = 0;
+            for (let i = 0; i < ring.length; i++) {
+                const a = ring[i];
+                const b = ring[(i + 1) % ring.length];
+                area += a[0] * b[1] - b[0] * a[1];
+            }
+            return area * 0.5;
+        }
+
+        // Clip a polygon by the Voronoi half-plane closer to site A than site B
+        function clipPolygonHalfplane(poly, ax, ay, bx, by) {
+            if (!poly || poly.length < 3) return [];
+            const nx = bx - ax;
+            const ny = by - ay;
+            const c = (bx * bx + by * by - ax * ax - ay * ay) * 0.5;
+            const eps = 1e-12;
+            const inside = (p) => (nx * p[0] + ny * p[1]) <= c + eps;
+            const intersect = (p1, p2) => {
+                const d1 = nx * p1[0] + ny * p1[1] - c;
+                const d2 = nx * p2[0] + ny * p2[1] - c;
+                const denom = d1 - d2;
+                if (Math.abs(denom) < 1e-15) return p1;
+                const t = d1 / denom;
+                return [p1[0] + t * (p2[0] - p1[0]), p1[1] + t * (p2[1] - p1[1])];
+            };
+
+            const out = [];
+            for (let i = 0; i < poly.length; i++) {
+                const cur = poly[i];
+                const prev = poly[(i - 1 + poly.length) % poly.length];
+                const curIn = inside(cur);
+                const prevIn = inside(prev);
+                if (curIn) {
+                    if (!prevIn) out.push(intersect(prev, cur));
+                    out.push(cur);
+                } else if (prevIn) {
+                    out.push(intersect(prev, cur));
+                }
+            }
+            return out;
+        }
+
+        // Partition each Liwa polygon into Voronoi police station jurisdiction cells
+        function ensureStationBoundariesGeoJSON() {
+            if (stationBoundaryFeatureByName) return stationBoundaryFeatureByName;
+            stationBoundaryFeatureByName = Object.create(null);
+            if (!ammanLiwasGeoJSON || !ammanLiwasGeoJSON.features || typeof curatedStations === 'undefined') {
+                return stationBoundaryFeatureByName;
+            }
+
+            const cosLat = Math.cos(31.95 * Math.PI / 180);
+            const stationsByLiwa = Object.create(null);
+            for (let i = 0; i < curatedStations.length; i++) {
+                const st = curatedStations[i];
+                if (!st || typeof st.lat !== 'number' || typeof st.lon !== 'number') continue;
+                const geoLiwa = getLiwaForCoords(st.lat, st.lon) || st.mutasarrifiya || '';
+                const key = normalizeArabic(geoLiwa).replace(/لواء/g, '').trim();
+                if (!stationsByLiwa[key]) stationsByLiwa[key] = [];
+                stationsByLiwa[key].push(st);
+            }
+
+            for (let fIdx = 0; fIdx < ammanLiwasGeoJSON.features.length; fIdx++) {
+                const feat = ammanLiwasGeoJSON.features[fIdx];
+                if (!feat || !feat.geometry || feat.geometry.type !== 'Polygon') continue;
+                const liwaName = feat.properties ? (feat.properties.name || '') : '';
+                const liwaKey = normalizeArabic(liwaName).replace(/لواء/g, '').trim();
+                const liwaStations = stationsByLiwa[liwaKey] || [];
+                if (liwaStations.length === 0) continue;
+
+                const rawRing = feat.geometry.coordinates[0] || [];
+                let openRing = rawRing.slice();
+                if (openRing.length > 2) {
+                    const first = openRing[0];
+                    const last = openRing[openRing.length - 1];
+                    if (first[0] === last[0] && first[1] === last[1]) {
+                        openRing.pop();
+                    }
+                }
+                if (openRing.length < 3) continue;
+                if (signedRingArea(openRing) < 0) openRing.reverse();
+
+                const baseXY = openRing.map(c => [c[0] * cosLat, c[1]]);
+
+                for (let i = 0; i < liwaStations.length; i++) {
+                    const si = liwaStations[i];
+                    const ax = si.lon * cosLat;
+                    const ay = si.lat;
+                    let cell = baseXY.slice();
+                    for (let j = 0; j < liwaStations.length; j++) {
+                        if (i === j) continue;
+                        const sj = liwaStations[j];
+                        cell = clipPolygonHalfplane(cell, ax, ay, sj.lon * cosLat, sj.lat);
+                        if (cell.length < 3) break;
+                    }
+                    if (cell.length < 3) continue;
+
+                    const geoRing = [];
+                    for (let k = 0; k < cell.length; k++) {
+                        const lon = Number((cell[k][0] / cosLat).toFixed(6));
+                        const lat = Number(cell[k][1].toFixed(6));
+                        const prev = geoRing[geoRing.length - 1];
+                        if (!prev || Math.abs(prev[0] - lon) > 1e-7 || Math.abs(prev[1] - lat) > 1e-7) {
+                            geoRing.push([lon, lat]);
+                        }
+                    }
+                    if (geoRing.length < 3) continue;
+                    geoRing.push([geoRing[0][0], geoRing[0][1]]);
+
+                    const normStationKey = normalizeArabic(si.name);
+                    stationBoundaryFeatureByName[normStationKey] = {
+                        type: "Feature",
+                        properties: {
+                            name: si.name,
+                            nameEn: si.nameEn || "",
+                            directorate: si.directorate || "",
+                            mutasarrifiya: si.mutasarrifiya || "",
+                            geoLiwa: liwaName
+                        },
+                        geometry: {
+                            type: "Polygon",
+                            coordinates: [geoRing]
+                        }
+                    };
+                }
+            }
+
+            return stationBoundaryFeatureByName;
+        }
+
+        function clearStationBoundaryShading() {
+            if (stationBoundaryLayerGroup && stationMap) {
+                try { stationMap.removeLayer(stationBoundaryLayerGroup); } catch (e) {}
+            }
+            stationBoundaryLayerGroup = null;
+        }
+
+        function buildStationBoundaryTooltipNode(titleText, subText, isTarget) {
+            const wrap = document.createElement('div');
+            const title = document.createElement('b');
+            title.textContent = titleText;
+            wrap.appendChild(title);
+            if (subText) {
+                wrap.appendChild(document.createElement('br'));
+                const sub = document.createElement('span');
+                sub.style.fontWeight = '700';
+                sub.style.color = isTarget ? '#34D399' : '#475569';
+                sub.textContent = subText;
+                wrap.appendChild(sub);
+            }
+            return wrap;
+        }
+
+        function updateStationBoundaryShading(stations, selectedIdx = 0) {
+            currentStationShadingList = Array.isArray(stations) ? stations : [];
+            currentStationShadingSelectedIndex = (typeof selectedIdx === 'number' && selectedIdx >= 0) ? selectedIdx : 0;
+
+            clearStationBoundaryShading();
+            if (!stationMap || typeof L === 'undefined' || boundaryShadingMode === 'liwas') return;
+            if (currentStationShadingList.length === 0) return;
+
+            const featureMap = ensureStationBoundariesGeoJSON();
+            const features = [];
+            const seenNames = new Set();
+
+            for (let i = 0; i < currentStationShadingList.length; i++) {
+                const st = currentStationShadingList[i];
+                if (!st || !st.name) continue;
+                const key = normalizeArabic(st.name);
+                if (seenNames.has(key)) continue;
+                const baseFeat = featureMap[key];
+                if (!baseFeat) continue;
+                seenNames.add(key);
+
+                features.push({
+                    type: "Feature",
+                    properties: {
+                        ...baseFeat.properties,
+                        _stationObj: st,
+                        _stationIndex: i,
+                        _isSelected: i === currentStationShadingSelectedIndex
+                    },
+                    geometry: baseFeat.geometry
+                });
+            }
+
+            if (features.length === 0) return;
+
+            stationBoundaryLayerGroup = L.geoJSON({ type: "FeatureCollection", features }, {
+                style: function (feature) {
+                    const props = feature.properties || {};
+                    if (props._isSelected) {
+                        // المركز الأمني الأقرب / المحدد: بدون تظليل إطلاقاً مع حدود خضراء واضحة
+                        return {
+                            fill: false,
+                            fillOpacity: 0,
+                            color: '#059669',
+                            weight: boundaryShadingMode === 'stations' ? 3.8 : 3.0,
+                            opacity: 1,
+                            dashArray: null
+                        };
+                    }
+                    const stColor = getStationBoundaryColor(props.name);
+                    return {
+                        fill: true,
+                        fillColor: stColor,
+                        fillOpacity: boundaryShadingMode === 'stations' ? 0.28 : 0.22,
+                        color: stColor,
+                        weight: 2.2,
+                        opacity: 0.9,
+                        dashArray: '5, 4'
+                    };
+                },
+                onEachFeature: function (feature, layer) {
+                    const props = feature.properties || {};
+                    const st = props._stationObj || {};
+                    const distText = (typeof st.dist === 'number' && !isNaN(st.dist)) ? `${st.dist.toFixed(2)} كم` : '';
+
+                    if (props._isSelected) {
+                        const subText = distText
+                            ? `(نطاق المركز الأقرب / المحدد • ${distText})`
+                            : '(نطاق المركز الأمني الأقرب / المحدد)';
+                        const tipNode = buildStationBoundaryTooltipNode(`🛡️ ${props.name}`, subText, boundaryShadingMode === 'stations');
+                        layer.bindTooltip(tipNode, {
+                            sticky: true,
+                            className: boundaryShadingMode === 'stations' ? 'target-station-tooltip' : 'station-boundary-tooltip'
+                        });
+                    } else {
+                        const subText = distText
+                            ? `مركز قريب من النتيجة • ${distText}`
+                            : 'نطاق مركز أمني قريب';
+                        const tipNode = buildStationBoundaryTooltipNode(`🛡️ حدود ${props.name}`, subText, false);
+                        layer.bindTooltip(tipNode, {
+                            sticky: true,
+                            className: 'station-boundary-tooltip'
+                        });
+                        layer.on('mouseover', function () {
+                            layer.setStyle({
+                                fillOpacity: boundaryShadingMode === 'stations' ? 0.40 : 0.34,
+                                weight: 3.2,
+                                opacity: 1
+                            });
+                        });
+                        layer.on('mouseout', function () {
+                            if (stationBoundaryLayerGroup) {
+                                stationBoundaryLayerGroup.resetStyle(layer);
+                            }
+                        });
+                    }
+                }
+            }).addTo(stationMap);
+
+            // Stack order inside overlayPane: Liwas at bottom -> Nearby Stations above Liwas -> Pulse/Route lines on top
+            if (stationBoundaryLayerGroup) {
+                stationBoundaryLayerGroup.bringToBack();
+            }
+            if (liwaLayerGroup) {
+                liwaLayerGroup.bringToBack();
+            }
+        }
+
+        function syncShadingModeButton() {
+            const btn = document.getElementById('mapShadingModeBtn');
+            const label = document.getElementById('mapShadingModeText');
+            if (!btn || !label) return;
+            btn.classList.remove('mode-stations', 'mode-liwas');
+            if (boundaryShadingMode === 'stations') {
+                btn.classList.add('mode-stations');
+                label.textContent = 'حدود المراكز فقط';
+            } else if (boundaryShadingMode === 'liwas') {
+                btn.classList.add('mode-liwas');
+                label.textContent = 'حدود الألوية فقط';
+            } else {
+                label.textContent = 'المراكز + الألوية';
+            }
+        }
+
+        function cycleBoundaryShadingMode() {
+            if (boundaryShadingMode === 'both') boundaryShadingMode = 'stations';
+            else if (boundaryShadingMode === 'stations') boundaryShadingMode = 'liwas';
+            else boundaryShadingMode = 'both';
+
+            syncShadingModeButton();
+            updateLiwaShading(lastLiwaShadingTarget);
+            if (currentStationShadingList.length > 0) {
+                updateStationBoundaryShading(currentStationShadingList, currentStationShadingSelectedIndex);
+            } else {
+                clearStationBoundaryShading();
+            }
+        }
 
         function updateLiwaShading(targetLiwaName) {
+            lastLiwaShadingTarget = targetLiwaName || null;
             if (!stationMap || typeof L === 'undefined' || !ammanLiwasGeoJSON) return;
 
             if (liwaLayerGroup) {
@@ -4926,6 +5876,8 @@
             }
 
             const cleanTarget = targetLiwaName ? normalizeArabic(targetLiwaName).replace(/لواء/g, '').trim() : '';
+            const hasNearbyStationOverlay = (boundaryShadingMode === 'both') && cleanTarget && currentStationShadingList && currentStationShadingList.length > 0;
+            const stationsOnlyActive = (boundaryShadingMode === 'stations') && cleanTarget && currentStationShadingList && currentStationShadingList.length > 0;
 
             liwaLayerGroup = L.geoJSON(ammanLiwasGeoJSON, {
                 style: function (feature) {
@@ -4933,14 +5885,25 @@
                     const cleanName = normalizeArabic(name).replace(/لواء/g, '').trim();
                     const isTarget = cleanTarget && (cleanName === cleanTarget || cleanName.includes(cleanTarget) || cleanTarget.includes(cleanName));
 
+                    if (stationsOnlyActive) {
+                        return {
+                            fill: false,
+                            fillOpacity: 0,
+                            color: isTarget ? '#0D2E58' : '#94A3B8',
+                            weight: isTarget ? 2.5 : 1.2,
+                            opacity: isTarget ? 0.65 : 0.45,
+                            dashArray: isTarget ? '8, 5' : '4, 4'
+                        };
+                    }
+
                     if (isTarget) {
                         // اللواء الذي نتج عن البحث: بدون أي تظليل إطلاقاً مع إطار بارز وأنيق
                         return {
                             fill: false,
                             fillOpacity: 0,
                             color: '#0D2E58',
-                            weight: 3.5,
-                            opacity: 1,
+                            weight: hasNearbyStationOverlay ? 4.2 : 3.5,
+                            opacity: 0.95,
                             dashArray: null
                         };
                     } else if (cleanTarget) {
@@ -4949,10 +5912,10 @@
                         return {
                             fill: true,
                             fillColor: color,
-                            fillOpacity: 0.25,
+                            fillOpacity: hasNearbyStationOverlay ? 0.11 : 0.25,
                             color: color,
-                            weight: 1.5,
-                            opacity: 0.75,
+                            weight: hasNearbyStationOverlay ? 1.8 : 1.5,
+                            opacity: 0.78,
                             dashArray: '4, 4'
                         };
                     } else {
@@ -4974,7 +5937,7 @@
                     const cleanName = normalizeArabic(name).replace(/لواء/g, '').trim();
                     const isTarget = cleanTarget && (cleanName === cleanTarget || cleanName.includes(cleanTarget) || cleanTarget.includes(cleanName));
 
-                    if (isTarget) {
+                    if (isTarget && !stationsOnlyActive) {
                         layer.bindTooltip(`<b>${name}</b><br><span style="color:#059669; font-weight:700;">(اللواء الناتج عن البحث)</span>`, {
                             permanent: true,
                             direction: 'center',
@@ -4989,7 +5952,7 @@
                 }
             }).addTo(stationMap);
 
-            // Keep boundaries under markers
+            // Keep boundaries under markers and nearby station overlay
             liwaLayerGroup.bringToBack();
         }
 
@@ -6110,7 +7073,64 @@
 
         // ═══ FULLSCREEN MAP AREA SEARCH LOGIC ═══
         var mapAreaSearchTimer = null;
+        var mapAreaOnlineTimer = null;
+        var mapAreaSearchSeq = 0;
         var mapAreaCurrentFocus = -1;
+        var searchCandidateMarkersLayer = null;
+
+        function clearSearchCandidateMarkers() {
+            if (searchCandidateMarkersLayer && stationMap) {
+                try { stationMap.removeLayer(searchCandidateMarkersLayer); } catch (e) {}
+            }
+            searchCandidateMarkersLayer = null;
+        }
+
+        function renderSearchCandidateMarkers(matches, activeIndex = 0) {
+            clearSearchCandidateMarkers();
+            if (!stationMap || typeof L === 'undefined' || !matches || matches.length <= 1) return;
+            searchCandidateMarkersLayer = L.layerGroup().addTo(stationMap);
+            const subset = matches.slice(0, 15);
+            const boundsPoints = [];
+            subset.forEach((m, idx) => {
+                if (typeof m.lat !== 'number' || typeof m.lon !== 'number' || isNaN(m.lat) || isNaN(m.lon)) return;
+                boundsPoints.push([m.lat, m.lon]);
+                if (idx === activeIndex) return; // Active item already has primary pin
+                const pin = L.circleMarker([m.lat, m.lon], {
+                    radius: 7,
+                    fillColor: '#0EA5E9',
+                    color: '#0D2E58',
+                    weight: 2,
+                    opacity: 1,
+                    fillOpacity: 0.9
+                }).addTo(searchCandidateMarkersLayer);
+
+                const popEl = document.createElement('div');
+                popEl.style.cssText = "font-family:'Tajawal',sans-serif; text-align:right; direction:rtl; min-width:170px;";
+                const titleEl = document.createElement('div');
+                titleEl.style.cssText = 'font-weight:800; color:#0D2E58; font-size:0.9rem; margin-bottom:4px;';
+                titleEl.textContent = `${m.icon || '📍'} ${m.name}`;
+                const descEl = document.createElement('div');
+                descEl.style.cssText = 'font-size:0.76rem; color:#475569; margin-bottom:6px;';
+                descEl.textContent = m.desc || '';
+                const pickBtn = document.createElement('button');
+                pickBtn.type = 'button';
+                pickBtn.style.cssText = 'width:100%; background:#0D2E58; color:#fff; border:none; border-radius:6px; padding:5px 8px; font-weight:700; font-size:0.78rem; cursor:pointer;';
+                pickBtn.textContent = '🎯 اختيار هذا الموقع';
+                pickBtn.onclick = () => {
+                    selectMapAreaSearchItem(m.lat, m.lon, m.name, true);
+                };
+                popEl.appendChild(titleEl);
+                if (m.desc) popEl.appendChild(descEl);
+                popEl.appendChild(pickBtn);
+                pin.bindPopup(popEl);
+                pin.bindTooltip(m.name, { direction: 'top', opacity: 0.92 });
+            });
+            if (boundsPoints.length > 1) {
+                try {
+                    stationMap.fitBounds(L.latLngBounds(boundsPoints).pad(0.18), { animate: true, maxZoom: 15 });
+                } catch (e) {}
+            }
+        }
 
         function toggleMapAreaClearBtn(show) {
             const btn = document.getElementById('mapAreaSearchClearBtn');
@@ -6123,8 +7143,10 @@
                 input.value = '';
                 input.focus();
             }
+            mapAreaSearchSeq++;
             toggleMapAreaClearBtn(false);
             closeMapAreaAutocomplete();
+            clearSearchCandidateMarkers();
             updateMapActionButtons('', null, null);
         }
 
@@ -6140,7 +7162,9 @@
         function handleMapAreaSearchFocus(e) {
             const val = (e.target.value || '').trim();
             if (val.length >= 1) {
-                renderMapAreaSearchResults(val);
+                const cached = onlinePoiSearchCache.get(normalizeSearchText(val)) || [];
+                const localRes = searchAllIndexedPlaces(val);
+                renderMapAreaSearchResults(val, filterOutDuplicateApiMatches(cached, localRes), false);
             }
         }
 
@@ -6155,17 +7179,41 @@
     
         function handleMapAreaSearchInput(e) {
             clearTimeout(mapAreaSearchTimer);
+            clearTimeout(mapAreaOnlineTimer);
             const val = (e.target.value || '').trim();
             toggleMapAreaClearBtn(val.length > 0);
 
             if (val.length === 0) {
+                mapAreaSearchSeq++;
                 closeMapAreaAutocomplete();
                 return;
             }
 
-            // High performance instant response (<10ms)
+            const reqSeq = ++mapAreaSearchSeq;
+
+            // High performance instant local response (<10ms) + cached/debounced live map POIs
             mapAreaSearchTimer = setTimeout(() => {
-                renderMapAreaSearchResults(val);
+                const localResults = searchAllIndexedPlaces(val);
+                const hasLocal = localResults.academic.length + localResults.stations.length + localResults.areas.length + localResults.landmarks.length > 0;
+                const willFetchOnline = navigator.onLine && val.length >= 2;
+                const cached = willFetchOnline ? onlinePoiSearchCache.get(normalizeSearchText(val)) : null;
+
+                if (cached) {
+                    const filteredApi = filterOutDuplicateApiMatches(cached, localResults);
+                    renderMapAreaSearchResults(val, filteredApi, false);
+                } else {
+                    renderMapAreaSearchResults(val, [], !hasLocal && willFetchOnline);
+                    if (willFetchOnline) {
+                        mapAreaOnlineTimer = setTimeout(async () => {
+                            const apiMatches = await searchOnlineMapMarks(val, { timeoutMs: 2400 });
+                            if (reqSeq !== mapAreaSearchSeq) return;
+                            const liveVal = (document.getElementById('mapAreaSearchInput')?.value || '').trim();
+                            if (liveVal !== val) return;
+                            const filteredApi = filterOutDuplicateApiMatches(apiMatches, localResults);
+                            renderMapAreaSearchResults(val, filteredApi, false);
+                        }, 240);
+                    }
+                }
             }, 10);
         }
 
@@ -6218,7 +7266,7 @@
             });
         }
 
-        function renderMapAreaSearchResults(query) {
+        function renderMapAreaSearchResults(query, apiMatches = [], isLoadingOnline = false) {
             const list = document.getElementById('mapAreaAutocompleteResults');
             if (!list) return;
             list.innerHTML = '';
@@ -6265,6 +7313,7 @@
                         </div>
                     `;
                     li.onclick = () => {
+                        clearSearchCandidateMarkers();
                         selectMapAreaSearchItem(ac.lat, ac.lon, ac.name, true);
                     };
                     list.appendChild(li);
@@ -6293,6 +7342,7 @@
                         </div>
                     `;
                     li.onclick = () => {
+                        clearSearchCandidateMarkers();
                         selectMapAreaSearchItem(st.lat, st.lon, st.name, true);
                     };
                     list.appendChild(li);
@@ -6327,6 +7377,7 @@
                         </div>
                     `;
                     li.onclick = () => {
+                        clearSearchCandidateMarkers();
                         selectMapAreaSearchItem(ar.lat, ar.lon, ar.name, true);
                     };
                     list.appendChild(li);
@@ -6360,6 +7411,7 @@
                                 <div class="item-desc" style="color: #78350F; font-size: 0.76rem;">اضغط لإظهار وتوزيع كافة فروع المنشأة معاً على الخريطة</div>
                             `;
                             topLi.onclick = () => {
+                                clearSearchCandidateMarkers();
                                 showAllEstablishmentBranchesOnMap(bk, cleanBrandDisplay);
                             };
                             list.appendChild(topLi);
@@ -6372,6 +7424,7 @@
                     let badgeText = 'معلم';
                     if (lm.type === 'hotel') { icon = '🏨'; badgeText = 'فندق'; }
                     else if (lm.type === 'restaurant') { icon = '🍴'; badgeText = 'مطعم / مقهى'; }
+                    else if (lm.type === 'cafe') { icon = '☕'; badgeText = 'مقهى / كافيه'; }
                     else if (lm.type === 'mall') { icon = '🛍️'; badgeText = 'مول تجاري'; }
                     else if (lm.type === 'supermarket') { icon = '🛒'; badgeText = 'سوبرماركت'; }
                     else if (lm.type === 'government') { icon = '🏛️'; badgeText = 'منشأة حكومية'; }
@@ -6405,13 +7458,68 @@
                             <span class="item-title">${icon} ${lm.name}</span>
                             <span class="item-badge" style="${badgeStyle}">${displayedBadge}</span>
                         </div>
-                        <div class="item-desc">${isMultiBranchItem ? `فرع من فروع ${bk} في محافظة العاصمة` : 'معلم محلي في عمان'}</div>
+                        <div class="item-desc">${isMultiBranchItem ? `فرع من فروع ${bk} في محافظة العاصمة` : (lm.nameEn ? `${lm.nameEn} • معلم محلي في عمان` : 'معلم محلي في عمان')}</div>
                     `;
                     li.onclick = () => {
+                        clearSearchCandidateMarkers();
                         selectMapAreaSearchItem(lm.lat, lm.lon, lm.name, true);
                     };
                     list.appendChild(li);
                 });
+            }
+
+            // 5. Group: Live Map Marks & POIs (Photon + Nominatim + ArcGIS)
+            if (apiMatches && apiMatches.length > 0) {
+                hasResults = true;
+                const header = document.createElement('li');
+                header.className = 'map-area-autocomplete-header';
+                header.style.background = '#ECFDF5';
+                header.style.color = '#065F46';
+                header.style.borderTop = '1px solid #A7F3D0';
+                header.style.borderBottom = '1px solid #A7F3D0';
+                header.textContent = '📍 معالم وعلامات الخريطة المباشرة';
+                list.appendChild(header);
+
+                apiMatches.forEach(am => {
+                    const li = document.createElement('li');
+                    li.className = 'map-area-autocomplete-item';
+
+                    const titleRow = document.createElement('div');
+                    titleRow.className = 'item-title-row';
+
+                    const titleSpan = document.createElement('span');
+                    titleSpan.className = 'item-title';
+                    titleSpan.textContent = `${am.icon || '📍'} ${am.name}`;
+
+                    const badgeSpan = document.createElement('span');
+                    badgeSpan.className = 'item-badge';
+                    badgeSpan.style.cssText = 'background: #D1FAE5; color: #065F46; border: 1px solid #A7F3D0;';
+                    badgeSpan.textContent = am.badgeText || 'علامة على الخريطة';
+
+                    titleRow.appendChild(titleSpan);
+                    titleRow.appendChild(badgeSpan);
+                    li.appendChild(titleRow);
+
+                    if (am.desc) {
+                        const descEl = document.createElement('div');
+                        descEl.className = 'item-desc';
+                        descEl.textContent = am.desc;
+                        li.appendChild(descEl);
+                    }
+
+                    li.onclick = () => {
+                        clearSearchCandidateMarkers();
+                        selectMapAreaSearchItem(am.lat, am.lon, am.name, true);
+                    };
+                    list.appendChild(li);
+                });
+            } else if (isLoadingOnline) {
+                hasResults = true;
+                const loadingLi = document.createElement('li');
+                loadingLi.className = 'map-area-autocomplete-item';
+                loadingLi.style.cssText = 'color: #64748B; text-align: center; font-size: 0.84rem; cursor: default;';
+                loadingLi.textContent = '⏳ جاري البحث في معالم وعلامات الخريطة...';
+                list.appendChild(loadingLi);
             }
 
             if (hasResults) {
@@ -6419,6 +7527,68 @@
             } else {
                 list.classList.remove('active');
             }
+        }
+
+        function renderDirectSearchMatchesDropdown(query, matches) {
+            const list = document.getElementById('mapAreaAutocompleteResults');
+            if (!list || !matches || matches.length <= 1) return;
+            list.innerHTML = '';
+            mapAreaCurrentFocus = 0;
+
+            const header = document.createElement('li');
+            header.className = 'map-area-autocomplete-header';
+            header.style.cssText = 'background:#EFF6FF; color:#1E40AF; display:flex; justify-content:space-between; align-items:center;';
+            const hdrText = document.createElement('span');
+            hdrText.textContent = `📋 تم العثور على ${matches.length} نتيجة مطابقة لـ "${query}"`;
+            const closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.textContent = '✕';
+            closeBtn.style.cssText = 'border:none; background:transparent; color:#1E40AF; font-weight:800; cursor:pointer; font-size:0.9rem; padding:0 4px;';
+            closeBtn.onclick = (ev) => {
+                ev.stopPropagation();
+                closeMapAreaAutocomplete();
+            };
+            header.appendChild(hdrText);
+            header.appendChild(closeBtn);
+            list.appendChild(header);
+
+            matches.slice(0, 20).forEach((m, idx) => {
+                const li = document.createElement('li');
+                li.className = 'map-area-autocomplete-item' + (idx === 0 ? ' selected' : '');
+
+                const titleRow = document.createElement('div');
+                titleRow.className = 'item-title-row';
+
+                const titleSpan = document.createElement('span');
+                titleSpan.className = 'item-title';
+                titleSpan.textContent = `${m.icon || '📍'} ${m.name}`;
+
+                const badgeSpan = document.createElement('span');
+                badgeSpan.className = 'item-badge';
+                badgeSpan.style.cssText = m.type === 'api'
+                    ? 'background:#D1FAE5; color:#065F46;'
+                    : 'background:#F1F5F9; color:#334155;';
+                badgeSpan.textContent = idx === 0 ? 'الأقرب تطابقاً' : (m.badgeText || 'نتيجة مطابقة');
+
+                titleRow.appendChild(titleSpan);
+                titleRow.appendChild(badgeSpan);
+                li.appendChild(titleRow);
+
+                if (m.desc) {
+                    const descEl = document.createElement('div');
+                    descEl.className = 'item-desc';
+                    descEl.textContent = m.desc;
+                    li.appendChild(descEl);
+                }
+
+                li.onclick = () => {
+                    clearSearchCandidateMarkers();
+                    selectMapAreaSearchItem(m.lat, m.lon, m.name, true);
+                };
+                list.appendChild(li);
+            });
+
+            list.classList.add('active');
         }
 
         var hasAppliedInitialResultZoom = false;
@@ -6444,11 +7614,24 @@
 
         async function executeDirectMapSearch(query) {
             setLoading(true);
+            clearSearchCandidateMarkers();
             hasAppliedInitialResultZoom = false; // Reset zoom flag for fresh direct search
             try {
                 const matches = await gatherSearchMatches(query);
                 if (matches && matches.length > 0) {
-                    selectMapAreaSearchItem(matches[0].lat, matches[0].lon, matches[0].name, true);
+                    await fetchStationsForCoords(matches[0].lat, matches[0].lon, matches[0].name, true);
+                    const mapInput = document.getElementById('mapAreaSearchInput');
+                    const placeInput = document.getElementById('placeInput');
+                    if (matches.length === 1) {
+                        if (mapInput) { mapInput.value = matches[0].name; toggleMapAreaClearBtn(true); }
+                        if (placeInput) placeInput.value = matches[0].name;
+                        closeMapAreaAutocomplete();
+                    } else {
+                        if (mapInput) { mapInput.value = query; toggleMapAreaClearBtn(true); }
+                        if (placeInput) placeInput.value = matches[0].name;
+                        renderSearchCandidateMarkers(matches, 0);
+                        renderDirectSearchMatchesDropdown(query, matches);
+                    }
                 } else {
                     const geocodeData = await flexibleGeocode(query);
                     if (geocodeData) {
@@ -6456,9 +7639,19 @@
                             showError("⚠️ الموقع المطلوب يقع خارج حدود محافظة العاصمة عمان. التطبيق مخصص للعاصمة فقط.");
                             return;
                         }
-                        selectMapAreaSearchItem(geocodeData.lat, geocodeData.lon, query, true);
+                        selectMapAreaSearchItem(geocodeData.lat, geocodeData.lon, geocodeData.display_name || query, true);
                     } else {
                         showError("⚠️ لم نتمكن من العثور على المكان داخل حدود محافظة العاصمة عمان. التطبيق مخصص للعاصمة فقط.");
+                        const list = document.getElementById('mapAreaAutocompleteResults');
+                        if (list) {
+                            list.innerHTML = '';
+                            const emptyLi = document.createElement('li');
+                            emptyLi.className = 'map-area-autocomplete-item';
+                            emptyLi.style.cssText = 'color:#991B1B; background:#FEF2F2; text-align:center; font-size:0.84rem; cursor:default;';
+                            emptyLi.textContent = '⚠️ لم يتم العثور على نتائج مطابقة داخل حدود محافظة العاصمة عمان.';
+                            list.appendChild(emptyLi);
+                            list.classList.add('active');
+                        }
                     }
                 }
             } catch (err) {
@@ -6724,6 +7917,7 @@
                     }
                     
                     hideError();
+                    clearSearchCandidateMarkers();
                     setLoading(true);
                     document.getElementById('placeInput').value = "جاري استكشاف اسم المكان أو الشارع...";
                     
@@ -6758,6 +7952,7 @@
                 currentOriginMarker = null;
                 clearBranchMarkers();
                 clearNearbyMarkers();
+                clearStationBoundaryShading();
                 currentRouteLine = null;
             }
 
@@ -6775,9 +7970,19 @@
                     targetLiwa = stations[0].mutasarrifiya;
                 }
             }
-            
+
+            currentStationShadingList = (!isInitialLoad && stations && stations.length > 0) ? stations : [];
+            currentStationShadingSelectedIndex = 0;
+
             // تطبيق تظليل الألوية (إبقاء اللواء الناتج بدون تظليل وتظليل الباقي بألوان مختلفة)
             updateLiwaShading(targetLiwa);
+
+            // تطبيق تظليل حدود المراكز الأمنية القريبة من نتيجة البحث بنفس المفهوم
+            if (!isInitialLoad && stations && stations.length > 0) {
+                updateStationBoundaryShading(stations, 0);
+            } else {
+                clearStationBoundaryShading();
+            }
             
             const originIcon = createSearchResultMarkerIcon();
             let originMarker = null;
@@ -7127,11 +8332,24 @@
 
         function selectStation(idx, shouldPan = true) {
             if (!currentSearch || !currentSearch.stations || !currentSearch.stations[idx]) return;
+            const prevIdx = currentStationShadingSelectedIndex;
             selectedStationIndex = idx;
             const st = currentSearch.stations[idx];
 
             renderStationHeroCard(st, currentSearch.placeLat, currentSearch.placeLon, currentSearch.placeDisplayName);
             updateMapResultCard(st, currentSearch.placeLat, currentSearch.placeLon, currentSearch.placeDisplayName);
+
+            const listContainer = document.getElementById('otherResults');
+            if (listContainer) {
+                const items = listContainer.getElementsByClassName('list-item');
+                for (let i = 0; i < items.length; i++) {
+                    items[i].classList.toggle('selected', i === idx - 1);
+                }
+            }
+
+            if (prevIdx !== idx || !stationBoundaryLayerGroup) {
+                updateStationBoundaryShading(currentSearch.stations, idx);
+            }
 
             if (shouldPan && st.marker && stationMap) {
                 st.marker.openPopup();
@@ -7157,6 +8375,7 @@
             }
 
             hideError();
+            clearSearchCandidateMarkers();
             setLoading(true);
 
             try {
@@ -7220,6 +8439,7 @@
             hasAppliedInitialResultZoom = false;
 
             hideError();
+            clearSearchCandidateMarkers();
             setLoading(true);
             document.getElementById('placeInput').value = "جاري التحديد...";
             
